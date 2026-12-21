@@ -1,5 +1,5 @@
 import type { CategoryBucket, CategoryPage, CategorySiteIds, CategorySub, Site, SiteClass, SiteSearchResult, Vod } from '@shared/types'
-import { buildCmsBrowseUrl, buildCmsUrl, asArray, isCmsOk } from './cms'
+import { buildCmsBrowseUrl, buildCmsUrl, asArray, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, parseLooseJson } from './http'
 import { cmsItemToVod } from './search'
 import { getSettings } from './settings'
@@ -268,7 +268,7 @@ async function loadClasses(site: Site): Promise<SiteClass[]> {
     try {
       const url = buildCmsUrl(site, { ac: 'list' })
       const text = await fetchText(url, { header: await resolveHeader(site, url) })
-      const payload = parseLooseJson(text)
+      const payload = parseCmsResponse(text)
       if (!isCmsOk(payload)) return []
       const classes = normalizeClasses((payload as Record<string, unknown>).class)
       // 期间换过配置源就别写回缓存了，否则上一套源的分类树会盖住新的
@@ -367,7 +367,7 @@ async function browseSite(
     const url = buildCmsBrowseUrl(site, 'detail', typeIds, page)
     const text = await fetchText(url, { header: await resolveHeader(site, url) })
     const ms = Date.now() - started
-    const payload = parseLooseJson(text)
+    const payload = parseCmsResponse(text)
     if (!isCmsOk(payload)) {
       const msg = str((payload as Record<string, unknown>)?.msg) || '接口返回异常'
       return { result: fail(site, `接口返回异常：${msg}`, ms), pageCount: 0 }

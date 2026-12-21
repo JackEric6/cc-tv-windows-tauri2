@@ -1,6 +1,6 @@
 import type { HomeSection, Site, Vod } from '@shared/types'
 import { normalizeSearchTitle } from '@shared/searchMatch'
-import { asArray, buildCmsBrowseUrl, buildCmsUrl, isCmsOk } from './cms'
+import { asArray, buildCmsBrowseUrl, buildCmsUrl, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, parseLooseJson } from './http'
 import { cmsItemToVod, searchCmsExactTitle } from './search'
 import { listCongcongSourceHome, listJianpianHome } from './congcongSources'
@@ -178,7 +178,7 @@ async function defaultPlansFor(key: string, sites: Site[]): Promise<Plan[]> {
     let classes: Record<string, unknown>[] = []
     try {
       const url = buildCmsUrl(site, { ac: 'list' })
-      const payload = parseLooseJson(await fetchText(url, { header: await resolveHeader(site, url) }))
+      const payload = parseCmsResponse(await fetchText(url, { header: await resolveHeader(site, url) }))
       if (isCmsOk(payload)) {
         const body = payload as Record<string, unknown>
         const allClasses = asArray<Record<string, unknown>>(body.class)
@@ -374,7 +374,7 @@ async function loadCmsHomePage(plan: Plan, page: number): Promise<CmsHomePage> {
     url = `${url}${separator}pg=${page}`
   }
   const text = await fetchText(url, { header: await resolveHeader(plan.site, url) })
-  const payload = parseLooseJson(text)
+  const payload = parseCmsResponse(text)
   if (!isCmsOk(payload)) {
     const msg = String((payload as Record<string, unknown>)?.msg ?? '') || 'code 非成功'
     throw new Error(`接口返回异常：${msg}`)
@@ -396,7 +396,7 @@ async function loadXiguaHomePage(plan: Plan, page: number): Promise<CmsHomePage>
       header: await resolveHeader(plan.site, url),
       timeout: XIGUA_CHILD_TIMEOUT
     })
-    const payload = parseLooseJson<Record<string, unknown>>(text)
+    const payload = parseCmsResponse<Record<string, unknown>>(text)
     if (!isCmsOk(payload)) throw new Error(`子分类 ${typeId} 返回异常`)
     return payload
   }))
@@ -430,7 +430,7 @@ async function loadXiguaHomePage(plan: Plan, page: number): Promise<CmsHomePage>
       const ids = missingPictures.map((item) => item.vod_id).join(',')
       const url = buildCmsUrl(plan.site, { ac: 'detail', ids })
       const text = await fetchText(url, { header: await resolveHeader(plan.site, url), timeout: XIGUA_CHILD_TIMEOUT })
-      const payload = parseLooseJson<Record<string, unknown>>(text)
+      const payload = parseCmsResponse<Record<string, unknown>>(text)
       if (isCmsOk(payload)) {
         const pictures = new Map(asArray<Record<string, unknown>>(payload.list).map((item) => {
           const vod = cmsItemToVod(item, plan.site)
