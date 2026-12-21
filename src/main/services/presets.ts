@@ -102,7 +102,7 @@ const PUBLIC_CMS: SourcePreset = {
     format: 'tvbox-desktop/1',
     name: '公开可用源（苹果CMS 采集站）',
     note: '实测存活的公开采集接口，全部是标准苹果CMS v10 的 /api.php/provide/vod。判断标准有三条：列表接口有数据、带 wd 的搜索有结果、详情能解析出剧集地址。',
-    sites: ['dyttzy', 'subo'].flatMap((key) => {
+    sites: ['subo'].flatMap((key) => {
       const site = CONGCONG_SITES.find((item) => String(item.key ?? '') === key)
       return site ? [{ ...site }] : []
     }),
@@ -233,7 +233,10 @@ async function migrateBundledSources(): Promise<boolean> {
     }
     if (!Array.isArray(config.sites)) return false
     const currentSites = config.sites as Record<string, unknown>[]
-    const normalizedSites = currentSites.filter((site) => String(site.key ?? '').trim().toLowerCase() !== 'jianpian').map((site) => {
+    const normalizedSites = currentSites.filter((site) => {
+      const key = String(site.key ?? '').trim().toLowerCase()
+      return key !== 'jianpian' && key !== 'maoyan' && !/^dyttzy-public\d*$/u.test(key)
+    }).map((site) => {
       const key = String(site.key ?? '').trim().toLowerCase()
       const knownAndroidSource = isAndroidSource(key) || key === 'subo'
       const searchable = isSearchableByDefault(key)
@@ -242,6 +245,17 @@ async function migrateBundledSources(): Promise<boolean> {
         // 旧安装包把西瓜映射到本地 9978 网关；该网关已不再随应用提供。
         // 迁移到直连 CMS 接口，避免升级后西瓜搜索全部返回空结果。
         ...(key === 'xgzy' ? { api: XIGUA_CANONICAL_API, type: 'cms' } : {}),
+        ...(key === 'changzhang' ? {
+          name: '厂长展示',
+          api: 'https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/',
+          backupApi: [
+            'https://api.changzhang.tv/api.php/provide/vod/',
+            'https://api.changzhang.tv/api.php/provide/vod/from/changzhang/',
+            'https://www.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/',
+            'https://www.changzhang.tv/api.php/provide/vod/'
+          ],
+          backupDomain: ['https://changzhang.tv', 'https://www.changzhang.tv']
+        } : {}),
         ...(String(site.name ?? '') === '素博资源' ? { name: '素博' } : {}),
         ...(knownAndroidSource ? { searchable: searchable ? 1 : 0 } : {}),
         ...(key === 'cz4k' || key === 'ryzy' ? { quickSearch: 0 } : {}),
