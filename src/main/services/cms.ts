@@ -1,4 +1,6 @@
 import type { Site } from '@shared/types'
+import * as cheerio from 'cheerio'
+import { parseLooseJson } from './http'
 
 /**
  * 苹果CMS(MacCMS V10) 接口地址构造。
@@ -36,6 +38,12 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
   'api.yparse.com': ['/api/m3u8/json'],
   'caiji.maotai999.vip': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mtm3u8/at/josn/'],
   'm766.com': ['/api.php/provide/vod/at/json', '/api.php/provide/vod/at/xml/'],
+  'jyzyapi.com': ['/provide/vod/from/jinyingm3u8/at/json', '/provide/vod/from/jinyingm3u8/at/xml', '/provide/vod/from/jinyingyun/at/json'],
+  'ikunzy.vip': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ikm3u8/'],
+  'api.ukuapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ukm3u8/'],
+  'caiji.kuaichezy.top': ['/api.php/provide/vod/', '/api.php/provide/vod/from/kcm3u8/'],
+  'xsd.sdzyapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/sdm3u8/'],
+  'api.maoyanapi.top': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mym3u8/', '/api.php/provide/vod/from/mym3u8/at/json/'],
   'api.wsyzy.net': ['/api.php/provide/vod/from/wsym3u8/', '/api.php/provide/vod/at/json/', '/api.php/provide/vod/at/josn/'],
   'api.niuniuzy.me': ['/api.php/provide/vod/', '/api.php/provide/vod/from/nnm3u8/at/json/', '/api.php/provide/vod/at/xml/'],
   'caiji.kuaichezy.org': ['/api.php/provide/vod/', '/api.php/provide/vod/from/kcm3u8/'],
@@ -252,4 +260,42 @@ export function asArray<T = unknown>(value: unknown): T[] {
   if (Array.isArray(value)) return value as T[]
   if (value && typeof value === 'object') return [value as T]
   return []
+}
+
+/** 统一解析苹果 CMS 的 JSON/XML 响应，兼容西瓜等官方 XML 采集接口。 */
+export function parseCmsResponse<T extends Record<string, unknown> = Record<string, unknown>>(text: string): T {
+  const cleaned = text.replace(/^\uFEFF/, '').trim()
+  if (!cleaned.startsWith('<')) return parseLooseJson<T>(cleaned)
+
+  const $ = cheerio.load(cleaned, { xmlMode: true })
+  const document = $.root() as cheerio.Cheerio<any>
+  const rss = document.find('rss').first() as cheerio.Cheerio<any>
+  const root = (rss.length ? rss : document) as cheerio.Cheerio<any>
+  const value = (node: cheerio.Cheerio<any>, name: string): string => node.children(name).first().text().trim()
+  const videos = root.find('list > video').length ? root.find('list > video') : root.find('video')
+  const list = videos.toArray().map((element) => {
+    const node = $(element)
+    const item: Record<string, unknown> = {}
+    node.children().each((_index, child) => {
+      if (child.tagName) item[child.tagName] = $(child).text().trim()
+    })
+    return item
+  })
+  const classNodes = root.find('class > ty').length ? root.find('class > ty') : root.find('class > item, class > type')
+  const classes = classNodes.toArray().map((element) => {
+    const node = $(element)
+    return {
+      type_id: node.attr('id') ?? value(node, 'type_id'),
+      type_name: node.attr('ty') ?? (value(node, 'type_name') || node.text().trim()),
+      type_pid: node.attr('pid') ?? (value(node, 'type_pid') || '0')
+    }
+  })
+  return {
+    code: value(root, 'code') || '1',
+    msg: value(root, 'msg'),
+    total: value(root, 'total'),
+    pagecount: value(root, 'pagecount'),
+    list,
+    class: classes
+  } as unknown as T
 }

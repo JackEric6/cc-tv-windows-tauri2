@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio'
 import type { Cheerio } from 'cheerio'
 import type { AnyNode } from 'domhandler'
 import type { Episode, Line, Site, Vod, VodDetail } from '@shared/types'
-import { asArray, buildCmsUrl, cmsApiCandidates, cmsRefererForApi, isCmsOk } from './cms'
+import { asArray, buildCmsUrl, cmsApiCandidates, cmsRefererForApi, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, parseLooseJson } from './http'
 import { cmsItemToVod } from './search'
 import { extract, selectAll } from './htmlRules'
@@ -54,7 +54,7 @@ async function detailCms(site: Site, vodId: string): Promise<VodDetail> {
         if (referer) header.Referer = referer
       }
       const text = await fetchText(url, { header, timeout })
-      const payload = parseLooseJson<Record<string, unknown>>(text)
+      const payload = parseCmsResponse<Record<string, unknown>>(text)
       if (!isCmsOk(payload)) throw new Error(`接口返回异常：${String(payload?.msg ?? 'code 非成功')}`)
       const raw = asArray<Record<string, unknown>>(payload.list)[0]
       if (!raw) {

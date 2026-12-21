@@ -1,6 +1,6 @@
 import * as cheerio from 'cheerio'
 import type { Site, TestResult } from '@shared/types'
-import { buildCmsUrl, isCmsOk } from './cms'
+import { buildCmsUrl, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, matchHeaderRules } from './http'
 import { getSettings } from './settings'
 import { testCongcongSource } from './congcongSources'
@@ -159,7 +159,7 @@ export async function testSite(key: string): Promise<TestResult> {
       const url = buildCmsUrl(site, { ac: 'detail', pg: 1 })
       const header = await resolveHeader(site, url)
       const text = await fetchText(url, { header, timeout })
-      const payload = JSON.parse(text.replace(/^\uFEFF/, '').trim())
+      const payload = parseCmsResponse(text)
       if (!isCmsOk(payload)) {
         return { ok: false, ms: Date.now() - start, message: `接口返回异常：${(payload as any).msg ?? 'code 非成功'}` }
       }
