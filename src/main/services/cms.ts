@@ -139,10 +139,16 @@ export function cmsApiCandidates(site: Site): Site[] {
     urls.push(
       'https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/',
       'https://caiji.xgzyapi.com/api.php/provide/vod/',
+      'https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/at/xml/',
+      'https://caiji.xgzyapi.com/api.php/provide/vod/at/xml/',
       'https://xiguazy.tv/api.php/provide/vod/from/xiguam3u8/',
       'https://xiguazy.tv/api.php/provide/vod/',
+      'https://xiguazy.tv/api.php/provide/vod/from/xiguam3u8/at/xml/',
+      'https://xiguazy.tv/api.php/provide/vod/at/xml/',
       'https://beiyong.xiguazyapi.com/api.php/provide/vod/from/xiguam3u8/',
-      'https://beiyong.xiguazyapi.com/api.php/provide/vod/'
+      'https://beiyong.xiguazyapi.com/api.php/provide/vod/',
+      'https://beiyong.xiguazyapi.com/api.php/provide/vod/from/xiguam3u8/at/xml/',
+      'https://beiyong.xiguazyapi.com/api.php/provide/vod/at/xml/'
     )
   }
   try {
