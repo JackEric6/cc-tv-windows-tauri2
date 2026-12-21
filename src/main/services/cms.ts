@@ -36,7 +36,12 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
   'api.yparse.com': ['/api/m3u8/json'],
   'caiji.maotai999.vip': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mtm3u8/at/josn/'],
   'm766.com': ['/api.php/provide/vod/at/json', '/api.php/provide/vod/at/xml/'],
-  'ikunzyapi.com': ['/api.php/provide/vod/from/ikm3u8/at/json', '/api.php/provide/vod/']
+  'ikunzyapi.com': ['/api.php/provide/vod/from/ikm3u8/at/json', '/api.php/provide/vod/'],
+  'mgzy1.tv': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mgm3u8/'],
+  'jjzy.tv': ['/api.php/provide/vod/from/jjm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/from/jjzy/'],
+  'changzhang.tv': ['/api.php/provide/vod/from/changzhangm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/from/changzhang/'],
+  'mujiziyuan01.com': ['/api.php/provide/vod/'],
+  'ikunzy.net': ['/api.php/provide/vod/from/ikm3u8/', '/api.php/provide/vod/']
 }
 
 const API_REFERERS: Record<string, string> = {
@@ -77,7 +82,12 @@ const API_REFERERS: Record<string, string> = {
   'cdn.dzzyapi.com': 'https://dzzy.com/',
   'cj.rycjapi.com': 'https://ryzy.tv/',
   'api.yparse.com': 'https://yparse.com/',
-  'caiji.maotai999.vip': 'https://mtzy0.com/'
+  'caiji.maotai999.vip': 'https://mtzy0.com/',
+  'mgzy1.tv': 'https://mgzy1.tv/',
+  'jjzy.tv': 'https://jjzy.tv/',
+  'changzhang.tv': 'https://changzhang.tv/',
+  'mujiziyuan01.com': 'https://mujiziyuan01.com/',
+  'ikunzy.net': 'https://ikunzy.net/'
 }
 
 /** 保持 Android CMS 请求的候选顺序：主 API、站点备用路径、配置备用 API、备用域名。 */

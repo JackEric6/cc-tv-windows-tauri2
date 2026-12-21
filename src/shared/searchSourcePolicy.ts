@@ -3,6 +3,7 @@ const ANDROID_SOURCE_ORDER = [
   'bfzy', 'lzi', 'suboziyuan', 'tyzy', 'yaya', 'jinying', 'guangsu', 'dyttzy', 'jisu', 'huya',
   'xinlang', 'shandian', 'maoyan', 'okzy', 'ffzy', 'douban', 'dzzy', 'juliang', 'bdzy', 'yhzy',
   'ukuzy', 'zuida', 'hongniu', 'modu', 'yparse', 'mtzy0',
+  'mangguo', 'jiji', 'changzhang', 'muji', 'ikunzy',
   'ikanbot', 'fhw88', 'guazi', 'cz4k', 'cechi', 'zanpian', 'fan_nomi', 'fan_moli',
   'fan_cheese', 'fan_jianpian', 'cms_baidu', 'cms_baofeng', 'jianpian'
 ]
@@ -12,7 +13,8 @@ const SEARCH_PRIORITY = new Map(ANDROID_SOURCE_ORDER.map((key, index) => [key, i
 const FIXED_DISPLAY_ORDER = [
   'guazi', 'xgzy', 'dyttzy', 'ffzy', 'bfzy', 'lzi', 'fhw88', 'fan_nomi', 'fan_cheese',
   '360zy', 'haohua', 'suboziyuan', 'jinying', 'guangsu', 'jisu', 'huya', 'xinlang',
-  'maoyan', 'bdzy', 'modu', 'ikanbot', 'juliang', 'dzzy', 'ukuzy'
+  'maoyan', 'bdzy', 'modu', 'ikanbot', 'juliang', 'dzzy', 'ukuzy',
+  'mangguo', 'jiji', 'changzhang', 'muji', 'ikunzy'
 ]
 const DISPLAY_PRIORITY = new Map(FIXED_DISPLAY_ORDER.map((key, index) => [key, index]))
 const CIRCLED_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳', '㉑', '㉒', '㉓', '㉔']
@@ -20,7 +22,8 @@ const CIRCLED_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧',
 const DEFAULT_SEARCHABLE_SOURCES = new Set([
   'haohua', 'dzzy', 'ffzy', 'bfzy', 'guangsu', 'huya', 'jisu', 'guazi', 'fan_nomi', 'jinying',
   'cheese', 'bdzy', '360zy', 'lzi', 'maoyan', 'modu', 'juliang', 'dyttzy',
-  'jianpian', 'xgzy', 'suboziyuan', 'fhw88', 'ukuzy', 'xinlang', 'ikanbot'
+  'jianpian', 'xgzy', 'suboziyuan', 'fhw88', 'ukuzy', 'xinlang', 'ikanbot',
+  'mangguo', 'jiji', 'changzhang', 'muji', 'ikunzy'
 ])
 const SOURCE_ALIASES: Record<string, string> = {
   moli: 'fan_moli',
@@ -40,7 +43,8 @@ const NAME_ALIASES: Array<[string, string]> = [
   ['糯米', 'fan_nomi'], ['爱看', 'ikanbot'], ['奇艺', 'iqiyi'], ['百度', 'bdzy'],
   ['豪华', 'haohua'], ['速播', 'suboziyuan'], ['金鹰', 'jinying'], ['光速', 'guangsu'],
   ['极速', 'jisu'], ['虎牙', 'huya'], ['新浪', 'xinlang'], ['猫眼', 'maoyan'],
-  ['魔都', 'modu'], ['巨量', 'juliang'], ['大众', 'dzzy'], ['U酷', 'ukuzy']
+  ['魔都', 'modu'], ['巨量', 'juliang'], ['大众', 'dzzy'], ['U酷', 'ukuzy'],
+  ['芒果', 'mangguo'], ['吉吉', 'jiji'], ['厂长', 'changzhang'], ['母鸡', 'muji'], ['iKun', 'ikunzy']
 ]
 
 export function isAndroidSource(siteKey: string): boolean {
