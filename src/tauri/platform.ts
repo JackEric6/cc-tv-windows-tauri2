@@ -25,7 +25,7 @@ const LOCAL_CLASH_PROXIES = ['http://127.0.0.1:7890', 'http://127.0.0.1:7897']
 
 /** 西瓜的官方 API、图片和播放 CDN 在部分网络环境下只能通过本机 Clash 访问。 */
 function shouldUseLocalClash(hostname: string): boolean {
-  return /(?:^|\.)(?:xgzyapi\.com|xiguazy\.tv|xiguazypic\.com|xgplay99\.com)$/i.test(hostname)
+  return /(?:^|\.)(?:xgzyapi\.com|xiguazy\.tv|xiguazypic\.com|xgplay\d*\.(?:com|net|tv))$/i.test(hostname)
 }
 
 async function fetchThroughLocalClash(url: string | URL, options: RequestInit): Promise<Response> {
