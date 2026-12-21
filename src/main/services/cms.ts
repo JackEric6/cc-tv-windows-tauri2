@@ -25,6 +25,13 @@ const PLACEHOLDERS: Array<[keyof CmsQuery, RegExp]> = [
 ]
 
 const API_PATH_ALTERNATES: Record<string, string[]> = {
+  'bycj.rytvapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ruyi/'],
+  'cj.rytvapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ruyi/'],
+  'api.dyttcj.com': ['/api.php/provide/vod/from/dyttm3u8/', '/api.php/provide/vod/'],
+  'lzzyapi.com': ['/api.php/provide/vod/from/lzm3u8/', '/api.php/provide/vod/'],
+  'lzizy3.com': ['/api.php/provide/vod/from/lzm3u8/', '/api.php/provide/vod/'],
+  'lzizy5.com': ['/api.php/provide/vod/from/lzm3u8/', '/api.php/provide/vod/'],
+  'api.zuidapi.com': ['/api.php/provide/vod/from/zuidam3u8/', '/api.php/provide/vod/'],
   'caiji.xgzyapi.com': [
     '/api.php/provide/vod/from/xiguam3u8/',
     '/api.php/provide/vod/'
@@ -70,6 +77,13 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
 }
 
 const API_REFERERS: Record<string, string> = {
+  'bycj.rytvapi.com': 'https://ryzy.tv/',
+  'cj.rytvapi.com': 'https://ryzy.tv/',
+  'api.dyttcj.com': 'https://dyttzy.tv/',
+  'lzzyapi.com': 'https://lzizy.net/',
+  'lzizy3.com': 'https://lzizy.net/',
+  'lzizy5.com': 'https://lzizy.net/',
+  'api.zuidapi.com': 'https://zuidazy.co/',
   'caiji.xgzyapi.com': 'https://xgzy.tv/',
   'api.ffzyapi.com': 'https://ffzy5.tv/',
   'cj.ffzyapi.com': 'https://ffzy5.tv/',
