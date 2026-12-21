@@ -1,7 +1,7 @@
 import * as cheerio from 'cheerio'
 import type { SearchOptions, SearchResponse, Site, SiteSearchResult, Vod } from '@shared/types'
 import { normalizeSearchTitle } from '@shared/searchMatch'
-import { asArray, buildCmsUrl, cmsApiCandidates, cmsRefererForApi, isCmsOk } from './cms'
+import { asArray, buildCmsUrl, cmsApiCandidates, cmsRefererForApi, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, parseLooseJson } from './http'
 import { absolutizeCmsImage, extract } from './htmlRules'
 import { getSettings } from './settings'
@@ -182,7 +182,7 @@ async function searchCms(
         if (referer) header.Referer = referer
       }
       const text = await fetchText(url, { header, timeout, signal })
-      const payload = parseLooseJson<Record<string, unknown>>(text)
+      const payload = parseCmsResponse<Record<string, unknown>>(text)
       if (!isCmsOk(payload)) throw new Error(`接口返回异常：${String(payload?.msg ?? 'code 非成功')}`)
       const list = asArray<Record<string, unknown>>(payload.list)
         .slice(0, limit)

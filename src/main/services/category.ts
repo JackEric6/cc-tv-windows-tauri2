@@ -1,5 +1,5 @@
 import type { CategoryBucket, CategoryPage, CategorySiteIds, CategorySub, Site, SiteClass, SiteSearchResult, Vod } from '@shared/types'
-import { buildCmsBrowseUrl, buildCmsUrl, asArray, isCmsOk } from './cms'
+import { buildCmsBrowseUrl, buildCmsUrl, asArray, isCmsOk, parseCmsResponse } from './cms'
 import { fetchText, parseLooseJson } from './http'
 import { cmsItemToVod } from './search'
 import { getSettings } from './settings'
@@ -29,7 +29,7 @@ const CATEGORY_SITE_KEYS = new Set(['xgzy', 'dyttzy', 'bfzy'])
  */
 
 /** 「作品类型」之外的分类，连同它整棵子树一起丢掉 */
-const SKIP = /(解说|演员|明星|资讯|新闻|预告|花絮|伦理|理论片|福利|写真|片花|榜单)/
+const SKIP = /(解说|演员|明星|资讯|新闻|预告|花絮|伦理|福利|写真|片花|榜单)/
 
 /**
  * 归并规则：从上往下第一个命中的就是结果，所以顺序有讲究
@@ -268,7 +268,7 @@ async function loadClasses(site: Site): Promise<SiteClass[]> {
     try {
       const url = buildCmsUrl(site, { ac: 'list' })
       const text = await fetchText(url, { header: await resolveHeader(site, url) })
-      const payload = parseLooseJson(text)
+      const payload = parseCmsResponse(text)
       if (!isCmsOk(payload)) return []
       const classes = normalizeClasses((payload as Record<string, unknown>).class)
       // 期间换过配置源就别写回缓存了，否则上一套源的分类树会盖住新的
@@ -367,17 +367,14 @@ async function browseSite(
     const url = buildCmsBrowseUrl(site, 'detail', typeIds, page)
     const text = await fetchText(url, { header: await resolveHeader(site, url) })
     const ms = Date.now() - started
-    const payload = parseLooseJson(text)
+    const payload = parseCmsResponse(text)
     if (!isCmsOk(payload)) {
       const msg = str((payload as Record<string, unknown>)?.msg) || '接口返回异常'
       return { result: fail(site, `接口返回异常：${msg}`, ms), pageCount: 0 }
     }
     const body = payload as Record<string, unknown>
     const raw = asArray<Record<string, unknown>>(body.list)
-    const list = raw
-      .slice(0, limit)
-      .map((item) => cmsItemToVod(item, site))
-      .filter((vod) => !/理论片/.test(vod.type_name ?? ''))
+    const list = raw.slice(0, limit).map((item) => cmsItemToVod(item, site))
     // 多数采集站每页固定 20 条，和我们要的 limit 不一定一致，
     // 所以页数优先读接口自己报的 pagecount，读不到才按「这一页满没满」猜
     const reported = Number(body.pagecount)
