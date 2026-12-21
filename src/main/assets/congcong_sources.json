@@ -1,28 +1,260 @@
 {
   "sites": [
     {
+      "key": "guazi",
+      "name": "瓜子",
+      "type": 1,
+      "api": "https://api.anctjd.com/App/Index/findMoreVod",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 30
+    },
+    {
       "key": "xgzy",
       "name": "西瓜",
       "type": 1,
-      "api": "http://127.0.0.1:9978/cms/xgzy",
+      "api": "https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
       "filterable": 1,
       "timeout": 20,
-      "icon": "https://xgzy.tv/template/xiguav1/assets/images/favicon.png"
+      "icon": "https://xgzy.tv/template/xiguav1/assets/images/favicon.png",
+      "backupDomain": [
+        "https://xiguazy.tv"
+      ],
+      "backupApi": [
+        "https://xiguazy.tv/api.php/provide/vod/from/xiguam3u8/",
+        "https://caiji.xgzyapi.com/api.php/provide/vod/"
+      ]
     },
     {
       "key": "360zy",
       "name": "360",
       "type": 1,
-      "api": "https://360zyzz.com/api.php/provide/vod",
+      "api": "https://360zy.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://360zy.com/favicon.ico"
+      "icon": "https://360zy.com/favicon.ico",
+      "backupDomain": [
+        "https://360zy.com"
+      ],
+      "backupApi": [
+        "https://360zyzz.com/api.php/provide/vod"
+      ]
+    },
+    {
+      "key": "wujin",
+      "name": "无尽",
+      "type": 1,
+      "api": "https://wjzyapi.com/api.php/provide/vod/from/wjm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://wujinzy.com/favicon.ico",
+      "backupDomain": [
+        "https://www.wujinzy.net"
+      ],
+      "backupApi": [
+        "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/"
+      ]
+    },
+    {
+      "key": "jinying",
+      "name": "金鹰",
+      "type": 1,
+      "api": "https://jinyingzy.com/api.php/provide/vod/from/jinyingm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://jinyingzy.com/favicon.ico",
+      "backupDomain": [
+        "https://jinyingzy.com"
+      ],
+      "backupApi": [
+        "https://jyzyapi.com/provide/vod/from/jinyingm3u8/"
+      ]
+    },
+    {
+      "key": "huya",
+      "name": "虎牙",
+      "type": 1,
+      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://huyazy.com/favicon.ico",
+      "backupDomain": [
+        "https://huyazy.com"
+      ]
+    },
+    {
+      "key": "dzzy",
+      "name": "大众",
+      "type": 1,
+      "api": "https://dzzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://dzzy.com/favicon.ico",
+      "backupDomain": [
+        "https://dzzy.com"
+      ],
+      "backupApi": [
+        "https://cdn.dzzyapi.com/api.php/provide/vod/"
+      ]
+    },
+    {
+      "key": "juliang",
+      "name": "巨量",
+      "type": 1,
+      "api": "https://api.juliang.live/api/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://juliang.app/favicon.ico",
+      "backupDomain": [
+        "https://juliang.app"
+      ]
+    },
+    {
+      "key": "yhzy",
+      "name": "樱花",
+      "type": 1,
+      "api": "https://yhzy.cc/api.php/provide/vod/from/yhm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://yhzy.cc/favicon.ico",
+      "backupDomain": [
+        "https://yhzy.cc"
+      ],
+      "backupApi": [
+        "https://m3u8.apiyhzy.com/api.php/provide/vod/from/yhm3u8/"
+      ]
+    },
+    {
+      "key": "zuida",
+      "name": "最大",
+      "type": 1,
+      "api": "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://zuidazy.co/favicon.ico",
+      "backupDomain": [
+        "https://zuidazy.co"
+      ],
+      "backupApi": [
+        "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/",
+        "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/"
+      ]
+    },
+    {
+      "key": "hongniu",
+      "name": "红牛",
+      "type": 1,
+      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://hongniuzy.com/favicon.ico",
+      "backupDomain": [
+        "https://hongniuzy.net",
+        "https://hongniuziyuan.com"
+      ],
+      "backupApi": [
+        "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/"
+      ]
+    },
+    {
+      "key": "modu",
+      "name": "魔都",
+      "type": 1,
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://moduzy.com/favicon.ico",
+      "backupDomain": [
+        "https://moduzy.com"
+      ]
+    },
+    {
+      "key": "changzhang",
+      "name": "厂长资源",
+      "type": 3,
+      "api": "https://changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+      "backupApi": [
+        "https://changzhang.tv/api.php/provide/vod/",
+        "https://changzhang.tv/api.php/provide/vod/from/changzhang/"
+      ],
+      "backupDomain": [
+        "http://changzhang.tv"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 20,
+      "enabled": true,
+      "icon": "https://changzhang.tv/favicon.ico"
+    },
+    {
+      "key": "muji",
+      "name": "母鸡",
+      "type": 3,
+      "api": "https://mujiziyuan01.com/api.php/provide/vod/",
+      "backupDomain": [
+        "http://mujiziyuan01.com"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 20,
+      "enabled": true,
+      "icon": "https://mujiziyuan01.com/favicon.ico"
+    },
+    {
+      "key": "ikunzy",
+      "name": "iKun",
+      "type": 3,
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/",
+      "backupApi": [
+        "https://ikunzy.net/api.php/provide/vod/from/ikm3u8/",
+        "https://ikunzy.net/api.php/provide/vod/"
+      ],
+      "backupDomain": [
+        "https://ikunzy.net"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 20,
+      "enabled": true,
+      "icon": "https://ikunzy.net/favicon.ico"
     },
     {
       "key": "iqiyi",
@@ -34,7 +266,10 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://iqiyizy.com/favicon.ico"
+      "icon": "https://iqiyizy.com/favicon.ico",
+      "backupDomain": [
+        "https://iqiyizy.com"
+      ]
     },
     {
       "key": "uuzy",
@@ -46,43 +281,10 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://uuzy.me/favicon.ico"
-    },
-    {
-      "key": "wujin",
-      "name": "无尽",
-      "type": 1,
-      "api": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://wujinzy.com/favicon.ico"
-    },
-    {
-      "key": "wsyzy",
-      "name": "无水",
-      "type": 1,
-      "api": "http://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://www.wsyzy.cc/favicon.ico"
-    },
-    {
-      "key": "haohua",
-      "name": "豪华",
-      "type": 1,
-      "api": "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/at/json/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://haohuazy.com/favicon.ico"
+      "icon": "https://uuzy.me/favicon.ico",
+      "backupDomain": [
+        "https://suonizy.com"
+      ]
     },
     {
       "key": "ryzy",
@@ -106,6 +308,228 @@
       ]
     },
     {
+      "key": "bfzy",
+      "name": "暴风",
+      "type": 1,
+      "api": "https://bfzy2.tv/api.php/provide/vod/from/bfzym3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://bfzy2.tv/favicon.ico",
+      "backupDomain": [
+        "https://bfzy2.tv"
+      ],
+      "backupApi": [
+        "https://bfzyapi.com/api.php/provide/vod/from/bfzym3u8/",
+        "https://bfzyapi.com/api.php/provide/vod/"
+      ]
+    },
+    {
+      "key": "lzi",
+      "name": "量子",
+      "type": 1,
+      "api": "https://lzizy.net/api.php/provide/vod/from/lzm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://lzizy.net/favicon.ico",
+      "backupDomain": [
+        "https://lzizy.net"
+      ],
+      "backupApi": [
+        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
+        "https://lzzyapi.com/api.php/provide/vod/from/lzm3u8/"
+      ]
+    },
+    {
+      "key": "dyttzy",
+      "name": "天堂",
+      "type": 1,
+      "api": "http://dyttzy.tv/api.php/provide/vod/from/dyttm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://dyttzy.tv/favicon.ico",
+      "backupDomain": [
+        "http://dyttzy.tv"
+      ],
+      "backupApi": [
+        "https://caiji.dyttzyapi.com/api.php/provide/vod/",
+        "https://api.dyttcj.com/api.php/provide/vod/from/dyttm3u8/",
+        "https://beiyong.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/"
+      ]
+    },
+    {
+      "key": "ffzy",
+      "name": "非凡",
+      "type": 1,
+      "api": "https://ffzy5.tv/api.php/provide/vod/from/ffm3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://ffzy5.tv/favicon.ico",
+      "backupDomain": [
+        "https://ffzy5.tv"
+      ],
+      "backupApi": [
+        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+        "https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/"
+      ]
+    },
+    {
+      "key": "bdzy",
+      "name": "百度",
+      "type": 1,
+      "api": "https://api.apibdzy.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://bdzy.tv/favicon.ico",
+      "backupDomain": [
+        "https://bdzy.tv"
+      ]
+    },
+    {
+      "key": "ukuzy",
+      "name": "U酷",
+      "type": 1,
+      "api": "https://api.ukuapi88.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://ukuzy.com/favicon.ico"
+    },
+    {
+      "key": "moli",
+      "name": "茉莉",
+      "type": 1,
+      "api": "http://103.236.72.182:3688/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25
+    },
+    {
+      "key": "cheese",
+      "name": "奶酪",
+      "type": 1,
+      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 0,
+      "filterable": 1,
+      "timeout": 25
+    },
+    {
+      "key": "fhw88",
+      "name": "鑫同",
+      "type": 1,
+      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25
+    },
+    {
+      "key": "ikanbot",
+      "name": "爱看",
+      "type": 1,
+      "api": "https://www1.ikanbot.com",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "enabled": true
+    },
+    {
+      "key": "cz4k",
+      "name": "厂长",
+      "type": 1,
+      "api": "https://www.cz4k.com",
+      "searchable": 0,
+      "quickSearch": 0,
+      "filterable": 0,
+      "timeout": 30,
+      "enabled": true
+    },
+    {
+      "key": "fan_nomi",
+      "name": "糯米",
+      "type": 1,
+      "api": "https://vip.wwgz.cn:5200",
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 0,
+      "timeout": 15,
+      "enabled": true
+    },
+    {
+      "key": "mangguo",
+      "name": "芒果",
+      "type": 3,
+      "api": "https://mgzy1.tv/api.php/provide/vod/",
+      "backupApi": [
+        "https://mgzy1.tv/api.php/provide/vod/from/mgm3u8/"
+      ],
+      "backupDomain": [
+        "http://mgzy1.tv"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 20,
+      "enabled": true,
+      "icon": "https://mgzy1.tv/favicon.ico"
+    },
+    {
+      "key": "jiji",
+      "name": "吉吉",
+      "type": 3,
+      "api": "https://jjzy.tv/api.php/provide/vod/from/jjm3u8/",
+      "backupApi": [
+        "https://jjzy.tv/api.php/provide/vod/",
+        "https://jjzy.tv/api.php/provide/vod/from/jjzy/"
+      ],
+      "backupDomain": [
+        "http://jjzy.tv"
+      ],
+      "searchable": 1,
+      "quickSearch": 1,
+      "filterable": 1,
+      "timeout": 20,
+      "enabled": true,
+      "icon": "https://jjzy.tv/favicon.ico"
+    },
+    {
+      "key": "wsyzy",
+      "name": "无水",
+      "type": 1,
+      "api": "http://api.wsyzy.net/api.php/provide/vod/from/wsym3u8/",
+      "searchable": 1,
+      "quickSearch": 1,
+      "changeable": 1,
+      "filterable": 1,
+      "timeout": 25,
+      "icon": "https://www.wsyzy.cc/favicon.ico",
+      "backupDomain": [
+        "https://www.wsyzy.cc"
+      ]
+    },
+    {
       "key": "niuniu",
       "name": "牛牛",
       "type": 1,
@@ -115,7 +539,10 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://niuniuzy.cc/images/favicon.png"
+      "icon": "https://niuniuzy.cc/images/favicon.png",
+      "backupDomain": [
+        "https://niuniuzy.cc"
+      ]
     },
     {
       "key": "kuaiche",
@@ -127,53 +554,28 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://kuaichezy.com/favicon.ico"
-    },
-    {
-      "key": "bfzy",
-      "name": "暴风",
-      "type": 1,
-      "api": "https://bfzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://bfzy2.tv/favicon.ico"
-    },
-    {
-      "key": "lzi",
-      "name": "量子",
-      "type": 1,
-      "api": "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://lzizy.net/favicon.ico",
+      "icon": "https://kuaichezy.com/favicon.ico",
       "backupDomain": [
-        "https://lzizy1.com/",
-        "https://lzizy2.com/",
-        "https://lzizy3.com/",
-        "https://lzizy4.com/",
-        "https://lzizy5.com/",
-        "https://lzizy6.com/",
-        "https://lzizy7.com/",
-        "https://lzizy8.com/"
+        "https://kuaichezy.com"
       ]
     },
     {
-      "key": "suboziyuan",
-      "name": "速播",
+      "key": "haohua",
+      "name": "豪华",
       "type": 1,
-      "api": "https://subocj.com/api.php/provide/vod/",
+      "api": "https://haohuazy.com/api.php/provide/vod/from/hhm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://www.suboziyuan.net/favicon.ico"
+      "icon": "https://haohuazy.com/favicon.ico",
+      "backupDomain": [
+        "https://haohuazy.com"
+      ],
+      "backupApi": [
+        "https://hhzyapi.com/api.php/provide/vod/from/hhm3u8/"
+      ]
     },
     {
       "key": "tyzy",
@@ -185,7 +587,10 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://tyyszy.com/favicon.ico"
+      "icon": "https://tyyszy.com/favicon.ico",
+      "backupDomain": [
+        "https://tyyszy.com"
+      ]
     },
     {
       "key": "yaya",
@@ -197,19 +602,14 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://yayazy.com/favicon.ico"
-    },
-    {
-      "key": "jinying",
-      "name": "金鹰",
-      "type": 1,
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://jinyingzy.com/favicon.ico"
+      "icon": "https://yayazy.com/favicon.ico",
+      "backupDomain": [
+        "https://yayazy.com"
+      ],
+      "backupApi": [
+        "https://cj.yayazy.net/api.php/provide/vod/from/yym3u8/",
+        "https://cj2.yayazy.net/api.php/provide/vod/from/yym3u8/"
+      ]
     },
     {
       "key": "guangsu",
@@ -221,49 +621,34 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://www.guangsuzy.com/template/guangsu/image/favicon.ico"
-    },
-    {
-      "key": "dyttzy",
-      "name": "天堂",
-      "type": 1,
-      "api": "https://caiji.dyttzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://dyttzy.tv/favicon.ico"
+      "icon": "https://www.guangsuzy.com/template/guangsu/image/favicon.ico",
+      "backupDomain": [
+        "https://guangsuzy.com"
+      ]
     },
     {
       "key": "jisu",
       "name": "极速",
       "type": 1,
-      "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/",
+      "api": "http://www.jisuzy.com/api.php/provide/vod/from/jsm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://jisuzy1.com/favicon.ico"
-    },
-    {
-      "key": "huya",
-      "name": "虎牙",
-      "type": 1,
-      "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://huyazy.com/favicon.ico"
+      "icon": "https://jisuzy1.com/favicon.ico",
+      "backupDomain": [
+        "http://www.jisuzy.com"
+      ],
+      "backupApi": [
+        "https://jszyapi.com/api.php/provide/vod/from/jsm3u8/"
+      ]
     },
     {
       "key": "xinlang",
       "name": "新浪",
       "type": 1,
-      "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/",
+      "api": "https://api.xinlangapi.me/xinlangapi.php/provide/vod/from/xlm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -273,9 +658,10 @@
       "home": "https://xinlangzy.com/",
       "help": "https://xinlangzy.com/index.php/help/index.html",
       "backupDomain": [
-        "https://xinlangziyuan.com/",
-        "https://xinlangziyuan.net/",
-        "https://xinlangzy.net/"
+        "https://www.xinlangzy.net"
+      ],
+      "backupApi": [
+        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/"
       ]
     },
     {
@@ -303,7 +689,14 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://www.maoyanzy.com/favicon.ico"
+      "icon": "https://www.maoyanzy.com/favicon.ico",
+      "backupDomain": [
+        "https://www.maoyanzy.com"
+      ],
+      "backupApi": [
+        "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/",
+        "https://api.maoyanapi.top/api.php/provide/vod/"
+      ]
     },
     {
       "key": "okzy",
@@ -315,19 +708,10 @@
       "changeable": 1,
       "filterable": 1,
       "timeout": 25,
-      "icon": "https://www.zzzypro.com/favicon.ico"
-    },
-    {
-      "key": "ffzy",
-      "name": "非凡",
-      "type": 1,
-      "api": "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://ffzy5.tv/favicon.ico"
+      "icon": "https://www.zzzypro.com/favicon.ico",
+      "backupDomain": [
+        "https://okzyw.cc"
+      ]
     },
     {
       "key": "douban",
@@ -348,102 +732,6 @@
         "https://doubanziyuan.net/",
         "https://doubanziyuan.com/"
       ]
-    },
-    {
-      "key": "dzzy",
-      "name": "大众",
-      "type": 1,
-      "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://dzzy.com/favicon.ico"
-    },
-    {
-      "key": "juliang",
-      "name": "巨量",
-      "type": 1,
-      "api": "https://api.juliang.live/api/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://juliang.app/favicon.ico"
-    },
-    {
-      "key": "bdzy",
-      "name": "百度",
-      "type": 1,
-      "api": "https://api.apibdzy.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://bdzy.tv/favicon.ico"
-    },
-    {
-      "key": "yhzy",
-      "name": "樱花",
-      "type": 1,
-      "api": "https://m3u8.apiyhzy.com/api.php/provide/vod/at/json/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://yhzy.cc/favicon.ico"
-    },
-    {
-      "key": "ukuzy",
-      "name": "U酷",
-      "type": 1,
-      "api": "https://api.ukuapi88.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://ukuzy.com/favicon.ico"
-    },
-    {
-      "key": "zuida",
-      "name": "最大",
-      "type": 1,
-      "api": "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://zuidazy.co/favicon.ico"
-    },
-    {
-      "key": "hongniu",
-      "name": "红牛",
-      "type": 1,
-      "api": "https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://hongniuzy.com/favicon.ico"
-    },
-    {
-      "key": "modu",
-      "name": "魔都",
-      "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://moduzy.com/favicon.ico"
     },
     {
       "key": "yparse",
@@ -487,48 +775,34 @@
       ]
     },
     {
-      "key": "moli",
-      "name": "茉莉",
+      "key": "suboziyuan",
+      "name": "速播",
       "type": 1,
-      "api": "http://103.236.72.182:3688/api.php/provide/vod/",
+      "api": "https://subocj.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
       "filterable": 1,
-      "timeout": 25
+      "timeout": 25,
+      "icon": "https://www.suboziyuan.net/favicon.ico",
+      "backupDomain": [
+        "http://www.suboziyuan.net"
+      ]
     },
     {
-      "key": "cheese",
-      "name": "奶酪",
-      "type": 1,
-      "api": "http://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8/",
+      "key": "subo",
+      "name": "素博",
+      "type": "cms",
+      "api": "https://subocaiji.com/api.php/provide/vod",
       "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 0,
-      "filterable": 1,
-      "timeout": 25
-    },
-    {
-      "key": "fhw88",
-      "name": "鑫同",
-      "type": 1,
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25
-    },
-    {
-      "key": "guazi",
-      "name": "瓜子",
-      "type": 1,
-      "api": "http://127.0.0.1:9978/cms/guazi?source=guazi",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 30
+      "enabled": true,
+      "backupApi": [
+        "https://subocj.com/api.php/provide/vod/from/subm3u8/",
+        "https://subocj.com/api.php/provide/vod/at/json/"
+      ],
+      "backupDomain": [
+        "https://www.suboziyuan.net"
+      ]
     }
   ]
 }

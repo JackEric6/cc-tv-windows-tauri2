@@ -36,7 +36,22 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
   'api.yparse.com': ['/api/m3u8/json'],
   'caiji.maotai999.vip': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mtm3u8/at/josn/'],
   'm766.com': ['/api.php/provide/vod/at/json', '/api.php/provide/vod/at/xml/'],
-  'ikunzyapi.com': ['/api.php/provide/vod/from/ikm3u8/at/json', '/api.php/provide/vod/']
+  'ikunzyapi.com': ['/api.php/provide/vod/from/ikm3u8/at/json', '/api.php/provide/vod/'],
+  'mgzy1.tv': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mgm3u8/'],
+  'jjzy.tv': ['/api.php/provide/vod/from/jjm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/from/jjzy/'],
+  'changzhang.tv': ['/api.php/provide/vod/from/changzhangm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/from/changzhang/'],
+  'mujiziyuan01.com': ['/api.php/provide/vod/'],
+  'ikunzy.net': ['/api.php/provide/vod/from/ikm3u8/', '/api.php/provide/vod/'],
+  'wjzyapi.com': ['/api.php/provide/vod/from/wjm3u8/', '/api.php/provide/vod/'],
+  'lzizy.net': ['/api.php/provide/vod/from/lzm3u8/', '/api.php/provide/vod/'],
+  'bfzy2.tv': ['/api.php/provide/vod/from/bfzym3u8/', '/api.php/provide/vod/'],
+  'dyttzy.tv': ['/api.php/provide/vod/from/dyttm3u8/', '/api.php/provide/vod/'],
+  'jisuzy.com': ['/api.php/provide/vod/from/jsm3u8/', '/api.php/provide/vod/'],
+  'ffzy5.tv': ['/api.php/provide/vod/from/ffm3u8/', '/api.php/provide/vod/'],
+  'dzzy.com': ['/api.php/provide/vod/', '/api.php/provide/vod/at/json/'],
+  'yhzy.cc': ['/api.php/provide/vod/from/yhm3u8/', '/api.php/provide/vod/'],
+  'jinyingzy.com': ['/api.php/provide/vod/from/jinyingm3u8/', '/api.php/provide/vod/'],
+  'subocj.com': ['/api.php/provide/vod/from/subm3u8/', '/api.php/provide/vod/']
 }
 
 const API_REFERERS: Record<string, string> = {
@@ -77,7 +92,26 @@ const API_REFERERS: Record<string, string> = {
   'cdn.dzzyapi.com': 'https://dzzy.com/',
   'cj.rycjapi.com': 'https://ryzy.tv/',
   'api.yparse.com': 'https://yparse.com/',
-  'caiji.maotai999.vip': 'https://mtzy0.com/'
+  'caiji.maotai999.vip': 'https://mtzy0.com/',
+  'mgzy1.tv': 'https://mgzy1.tv/',
+  'jjzy.tv': 'https://jjzy.tv/',
+  'changzhang.tv': 'https://changzhang.tv/',
+  'mujiziyuan01.com': 'https://mujiziyuan01.com/',
+  'ikunzy.net': 'https://ikunzy.net/',
+  'xiguazy.tv': 'https://xiguazy.tv/',
+  '360zy.com': 'https://360zy.com/',
+  'wjzyapi.com': 'https://wujinzy.net/',
+  'haohuazy.com': 'https://haohuazy.com/',
+  'lzizy.net': 'https://lzizy.net/',
+  'bfzy2.tv': 'https://bfzy2.tv/',
+  'dyttzy.tv': 'http://dyttzy.tv/',
+  'jisuzy.com': 'http://www.jisuzy.com/',
+  'xinlangapi.me': 'https://xinlangzy.net/',
+  'ffzy5.tv': 'https://ffzy5.tv/',
+  'dzzy.com': 'https://dzzy.com/',
+  'yhzy.cc': 'https://yhzy.cc/',
+  'jinyingzy.com': 'https://jinyingzy.com/',
+  'ikunzyapi.com': 'https://ikunzy.net/'
 }
 
 /** 保持 Android CMS 请求的候选顺序：主 API、站点备用路径、配置备用 API、备用域名。 */
