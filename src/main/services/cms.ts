@@ -138,7 +138,11 @@ export function cmsApiCandidates(site: Site): Site[] {
     // 避免旧配置因本地网关不存在而整站搜索为空。
     urls.push(
       'https://caiji.xgzyapi.com/api.php/provide/vod/from/xiguam3u8/',
-      'https://caiji.xgzyapi.com/api.php/provide/vod/'
+      'https://caiji.xgzyapi.com/api.php/provide/vod/',
+      'https://xiguazy.tv/api.php/provide/vod/from/xiguam3u8/',
+      'https://xiguazy.tv/api.php/provide/vod/',
+      'https://beiyong.xiguazyapi.com/api.php/provide/vod/from/xiguam3u8/',
+      'https://beiyong.xiguazyapi.com/api.php/provide/vod/'
     )
   }
   try {
@@ -279,6 +283,17 @@ export function parseCmsResponse<T extends Record<string, unknown> = Record<stri
     node.children().each((_index, child) => {
       if (child.tagName) item[child.tagName] = $(child).text().trim()
     })
+    const routeNodes = node.find('dl > dd')
+    if (routeNodes.length) {
+      item.vod_play_from = routeNodes.toArray()
+        .map((element) => $(element).attr('flag')?.trim() ?? '')
+        .filter(Boolean)
+        .join('$$$')
+      item.vod_play_url = routeNodes.toArray()
+        .map((element) => $(element).text().trim())
+        .filter(Boolean)
+        .join('$$$')
+    }
     return item
   })
   const classNodes = root.find('class > ty').length ? root.find('class > ty') : root.find('class > item, class > type')
