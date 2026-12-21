@@ -338,7 +338,15 @@
       "timeout": 25,
       "icon": "https://lzizy.net/favicon.ico",
       "backupDomain": [
-        "https://lzizy.net"
+        "https://lzizy.net",
+        "https://lzizy1.com",
+        "https://lzizy2.com",
+        "https://lzizy3.com",
+        "https://lzizy4.com",
+        "https://lzizy5.com",
+        "https://lzizy6.com",
+        "https://lzizy7.com",
+        "https://lzizy8.com"
       ],
       "backupApi": [
         "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
@@ -527,6 +535,11 @@
       "icon": "https://www.wsyzy.cc/favicon.ico",
       "backupDomain": [
         "https://www.wsyzy.cc"
+      ],
+      "backupApi": [
+        "http://api.wsyzy.net/api.php/provide/vod/at/json/",
+        "http://api.wsyzy.net/api.php/provide/vod/at/josn/",
+        "https://www.wsyzy.cc/api.php/provide/vod/"
       ]
     },
     {
@@ -542,6 +555,10 @@
       "icon": "https://niuniuzy.cc/images/favicon.png",
       "backupDomain": [
         "https://niuniuzy.cc"
+      ],
+      "backupApi": [
+        "https://api.niuniuzy.me/api.php/provide/vod/from/nnm3u8/at/json/",
+        "https://api.niuniuzy.me/api.php/provide/vod/at/xml/"
       ]
     },
     {
@@ -557,6 +574,10 @@
       "icon": "https://kuaichezy.com/favicon.ico",
       "backupDomain": [
         "https://kuaichezy.com"
+      ],
+      "backupApi": [
+        "https://caiji.kuaichezy.org/api.php/provide/vod/from/kcm3u8/",
+        "https://kuaichezy.com/api.php/provide/vod/"
       ]
     },
     {
@@ -589,7 +610,12 @@
       "timeout": 25,
       "icon": "https://tyyszy.com/favicon.ico",
       "backupDomain": [
-        "https://tyyszy.com"
+        "https://tyyszy.com",
+        "http://tyyszy.com"
+      ],
+      "backupApi": [
+        "https://tyyszyapi.com/api.php/provide/vod/",
+        "https://tyyszyapi.com/api.php/provide/vod/from/tym3u8/"
       ]
     },
     {
@@ -623,7 +649,13 @@
       "timeout": 25,
       "icon": "https://www.guangsuzy.com/template/guangsu/image/favicon.ico",
       "backupDomain": [
-        "https://guangsuzy.com"
+        "https://guangsuzy.com",
+        "https://www.guangsuzy.com",
+        "http://www.guangsuzy.com"
+      ],
+      "backupApi": [
+        "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8/",
+        "https://www.guangsuzy.com/api.php/provide/vod/"
       ]
     },
     {
@@ -658,10 +690,14 @@
       "home": "https://xinlangzy.com/",
       "help": "https://xinlangzy.com/index.php/help/index.html",
       "backupDomain": [
-        "https://www.xinlangzy.net"
+        "https://www.xinlangzy.net",
+        "https://xinlangziyuan.com",
+        "https://xinlangziyuan.net",
+        "https://xinlangzy.net"
       ],
       "backupApi": [
-        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/"
+        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8/",
+        "https://api.xinlangapi.com/xinlangapi.php/provide/vod/"
       ]
     },
     {
@@ -711,6 +747,10 @@
       "icon": "https://www.zzzypro.com/favicon.ico",
       "backupDomain": [
         "https://okzyw.cc"
+      ],
+      "backupApi": [
+        "https://api.okzyw.net/api.php/provide/vod/from/okm3u8/",
+        "https://api.okzyw.net/api.php/provide/vod/"
       ]
     },
     {
@@ -730,7 +770,17 @@
         "https://doubanzy.net/",
         "https://doubanzy.cc/",
         "https://doubanziyuan.net/",
-        "https://doubanziyuan.com/"
+        "https://doubanziyuan.com/",
+        "https://dbzy1.com",
+        "https://dbzy.tv",
+        "https://doubanzy.net",
+        "https://doubanzy.cc",
+        "https://doubanziyuan.net",
+        "https://doubanziyuan.com"
+      ],
+      "backupApi": [
+        "https://caiji.dbzy5.com/api.php/provide/vod/from/dbm3u8/at/json/",
+        "https://caiji.dbzy5.com/api.php/provide/vod/"
       ]
     },
     {
@@ -750,7 +800,8 @@
         "https://api.yparse.com/api/m3u8/json"
       ],
       "backupDomain": [
-        "https://api.yparse.com/"
+        "https://api.yparse.com/",
+        "https://api.yparse.com"
       ]
     },
     {
@@ -771,7 +822,9 @@
       ],
       "backupDomain": [
         "https://mtzy.me/",
-        "https://maotaiziyuan.cc/"
+        "https://maotaiziyuan.cc/",
+        "https://mtzy.me",
+        "https://maotaiziyuan.cc"
       ]
     },
     {
