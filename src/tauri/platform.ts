@@ -20,6 +20,30 @@ let activeDispatcher: Agent | EnvHttpProxyAgent | undefined
 let pacLoader: PacProxyAgent<string> | undefined
 let pacResolver: ((url: string | URL) => Promise<string>) | undefined
 const pacDispatchers = new Map<string, Agent | ProxyAgent>()
+const localClashDispatchers = new Map<string, ProxyAgent>()
+const LOCAL_CLASH_PROXIES = ['http://127.0.0.1:7890', 'http://127.0.0.1:7897']
+
+/** 西瓜的官方 API、图片和播放 CDN 在部分网络环境下只能通过本机 Clash 访问。 */
+function shouldUseLocalClash(hostname: string): boolean {
+  return /(?:^|\.)(?:xgzyapi\.com|xiguazy\.tv|xiguazypic\.com|xgplay99\.com)$/i.test(hostname)
+}
+
+async function fetchThroughLocalClash(url: string | URL, options: RequestInit): Promise<Response> {
+  let lastError: unknown
+  for (const proxyUrl of LOCAL_CLASH_PROXIES) {
+    try {
+      let dispatcher = localClashDispatchers.get(proxyUrl)
+      if (!dispatcher) {
+        dispatcher = new ProxyAgent(proxyUrl)
+        localClashDispatchers.set(proxyUrl, dispatcher)
+      }
+      return await fetchWithDispatcher(url, options, dispatcher)
+    } catch (error) {
+      lastError = error
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error('本机 Clash 代理不可用')
+}
 
 export const app = {
   getPath(name: string): string {
@@ -30,8 +54,17 @@ export const app = {
 }
 
 export async function networkFetch(url: string | URL, options: RequestInit = {}): Promise<Response> {
-  if (!pacResolver) return globalThis.fetch(url, options)
   const target = url instanceof URL ? url : new URL(url)
+  if (!pacResolver) {
+    if (shouldUseLocalClash(target.hostname)) {
+      try {
+        return await fetchThroughLocalClash(url, options)
+      } catch {
+        // 本机未运行 Clash 时回退直连，不能影响其他源。
+      }
+    }
+    return globalThis.fetch(url, options)
+  }
   const directives = (await pacResolver(target)).split(';').map((item) => item.trim()).filter(Boolean)
   for (const directive of directives) {
     if (/^DIRECT$/i.test(directive)) return fetchWithDispatcher(url, options, activeDispatcher)
@@ -113,6 +146,8 @@ export async function applyProxyMode(useSystemProxy: boolean): Promise<void> {
   pacResolver = undefined
   for (const dispatcher of pacDispatchers.values()) await dispatcher.close().catch(() => undefined)
   pacDispatchers.clear()
+  for (const dispatcher of localClashDispatchers.values()) await dispatcher.close().catch(() => undefined)
+  localClashDispatchers.clear()
 
   const systemProxy = useSystemProxy ? readWindowsProxy() : undefined
   const pacUrl = systemProxy?.autoConfigUrl
