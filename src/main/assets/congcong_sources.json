@@ -223,15 +223,18 @@
     },
     {
       "key": "changzhang",
-      "name": "厂长资源",
+      "name": "厂长展示",
       "type": 3,
-      "api": "https://changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+      "api": "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
       "backupApi": [
-        "https://changzhang.tv/api.php/provide/vod/",
-        "https://changzhang.tv/api.php/provide/vod/from/changzhang/"
+        "https://api.changzhang.tv/api.php/provide/vod/",
+        "https://api.changzhang.tv/api.php/provide/vod/from/changzhang/",
+        "https://www.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+        "https://www.changzhang.tv/api.php/provide/vod/"
       ],
       "backupDomain": [
-        "http://changzhang.tv"
+        "https://changzhang.tv",
+        "https://www.changzhang.tv"
       ],
       "searchable": 1,
       "quickSearch": 1,
@@ -755,26 +758,6 @@
       ],
       "backupDomain": [
         "https://shandianzy.com"
-      ]
-    },
-    {
-      "key": "maoyan",
-      "name": "猫眼",
-      "type": 1,
-      "api": "https://api.maoyanapi.top/api.php/provide/vod/",
-      "searchable": 1,
-      "quickSearch": 1,
-      "changeable": 1,
-      "filterable": 1,
-      "timeout": 25,
-      "icon": "https://www.maoyanzy.com/favicon.ico",
-      "backupDomain": [
-        "https://www.maoyanzy.com"
-      ],
-      "backupApi": [
-        "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/",
-        "https://api.maoyanapi.top/api.php/provide/vod/",
-        "https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json/"
       ]
     },
     {
