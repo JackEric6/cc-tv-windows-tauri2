@@ -38,7 +38,7 @@
       "key": "360zy",
       "name": "360",
       "type": 1,
-      "api": "https://360zy.com/api.php/provide/vod/",
+      "api": "https://360zyzz.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -49,14 +49,15 @@
         "https://360zy.com"
       ],
       "backupApi": [
-        "https://360zyzz.com/api.php/provide/vod"
+        "https://360zy.com/api.php/provide/vod/",
+        "https://360zyzz.com/api.php/provide/vod/"
       ]
     },
     {
       "key": "wujin",
       "name": "无尽",
       "type": 1,
-      "api": "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/",
+      "api": "https://wjzyapi.com/api.php/provide/vod/from/wjm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -71,16 +72,15 @@
         "https://wujinzy.cc"
       ],
       "backupApi": [
-        "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/",
-        "https://wjzyapi.com/api.php/provide/vod/from/wjm3u8/",
-        "https://api.wujinapi.me/api.php/provide/vod/"
+        "https://wjzyapi.com/api.php/provide/vod/",
+        "https://api.wujinapi.me/api.php/provide/vod/from/wjm3u8/"
       ]
     },
     {
       "key": "jinying",
       "name": "金鹰",
       "type": 1,
-      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+      "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -91,10 +91,9 @@
         "https://jinyingzy.com"
       ],
       "backupApi": [
-        "https://jyzyapi.com/provide/vod/from/jinyingm3u8/",
+        "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
         "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/xml",
-        "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
-        "https://jinyingzy.com/api.php/provide/vod/from/jinyingm3u8/"
+        "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json"
       ]
     },
     {
@@ -116,7 +115,7 @@
       "key": "dzzy",
       "name": "大众",
       "type": 1,
-      "api": "https://dzzy.com/api.php/provide/vod/",
+      "api": "https://cdn.dzzyapi.com/api.php/provide/vod/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -127,7 +126,8 @@
         "https://dzzy.com"
       ],
       "backupApi": [
-        "https://cdn.dzzyapi.com/api.php/provide/vod/"
+        "https://dzzy.com/api.php/provide/vod/",
+        "https://cdn.dzzyapi.com/api.php/provide/vod/at/json"
       ]
     },
     {
@@ -167,7 +167,7 @@
       "key": "zuida",
       "name": "最大",
       "type": 1,
-      "api": "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/",
+      "api": "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -178,8 +178,8 @@
         "https://zuidazy.co"
       ],
       "backupApi": [
-        "https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8/",
-        "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/"
+        "https://zuidazy.co/api.php/provide/vod/from/zuidam3u8/",
+        "https://api.zuidapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -205,7 +205,7 @@
       "key": "modu",
       "name": "魔都",
       "type": 1,
-      "api": "https://www.mdzyapi.com/api.php/provide/vod/",
+      "api": "https://www.mdzyapi.com/api.php/provide/vod/at/xml",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -218,18 +218,18 @@
       ],
       "backupApi": [
         "https://www.mdzyapi.com/api.php/provide/vod/at/json",
-        "https://www.mdzyapi.com/api.php/provide/vod/at/xml"
+        "https://www.mdzyapi.com/api.php/provide/vod/",
+        "https://moduzy.com/api.php/provide/vod/"
       ]
     },
     {
       "key": "changzhang",
       "name": "厂长展示",
       "type": 3,
-      "api": "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+      "api": "https://www.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
       "backupApi": [
-        "https://api.changzhang.tv/api.php/provide/vod/",
-        "https://api.changzhang.tv/api.php/provide/vod/from/changzhang/",
-        "https://www.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+        "https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
+        "https://changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
         "https://www.changzhang.tv/api.php/provide/vod/"
       ],
       "backupDomain": [
@@ -313,7 +313,7 @@
       "key": "ryzy",
       "name": "如意",
       "type": 1,
-      "api": "https://cj.rycjapi.com/api.php/provide/vod/",
+      "api": "https://bycj.rytvapi.com/api.php/provide/vod/",
       "searchable": 0,
       "quickSearch": 0,
       "changeable": 1,
@@ -322,9 +322,8 @@
       "icon": "https://ryzy.tv/favicon.ico",
       "backupApi": [
         "https://cj.rytvapi.com/api.php/provide/vod/",
-        "https://bycj.rytvapi.com/api.php/provide/vod/",
-        "https://cj.rycjapi.com/api.php/provide/vod/from/ruyi/at/xml/",
-        "https://cj.rycjapi.com/api.php/provide/vod/from/rym3u8/at/xml/"
+        "https://bycj.rytvapi.com/api.php/provide/vod/from/ruyi/",
+        "https://cj.rycjapi.com/api.php/provide/vod/"
       ],
       "backupDomain": [
         "https://ryzy.tv/"
@@ -353,7 +352,7 @@
       "key": "lzi",
       "name": "量子",
       "type": 1,
-      "api": "https://lzizy.net/api.php/provide/vod/from/lzm3u8/",
+      "api": "https://lzzyapi.com/api.php/provide/vod/from/lzm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -372,15 +371,16 @@
         "https://lzizy8.com"
       ],
       "backupApi": [
-        "https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/",
-        "https://lzzyapi.com/api.php/provide/vod/from/lzm3u8/"
+        "https://lzizy3.com/api.php/provide/vod/from/lzm3u8/",
+        "https://lzizy5.com/api.php/provide/vod/from/lzm3u8/",
+        "https://lzizy.net/api.php/provide/vod/from/lzm3u8/"
       ]
     },
     {
       "key": "dyttzy",
       "name": "天堂",
       "type": 1,
-      "api": "http://dyttzy.tv/api.php/provide/vod/from/dyttm3u8/",
+      "api": "https://api.dyttcj.com/api.php/provide/vod/from/dyttm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -391,16 +391,16 @@
         "http://dyttzy.tv"
       ],
       "backupApi": [
-        "https://caiji.dyttzyapi.com/api.php/provide/vod/",
-        "https://api.dyttcj.com/api.php/provide/vod/from/dyttm3u8/",
-        "https://beiyong.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/"
+        "https://dyttzy.tv/api.php/provide/vod/from/dyttm3u8/",
+        "https://beiyong.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/",
+        "https://caiji.dyttzyapi.com/api.php/provide/vod/"
       ]
     },
     {
       "key": "ffzy",
       "name": "非凡",
       "type": 1,
-      "api": "https://ffzy5.tv/api.php/provide/vod/from/ffm3u8/",
+      "api": "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -411,8 +411,9 @@
         "https://ffzy5.tv"
       ],
       "backupApi": [
-        "https://api.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
-        "https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/"
+        "https://ffzy5.tv/api.php/provide/vod/from/ffm3u8/",
+        "https://cj.ffzyapi.com/api.php/provide/vod/from/ffm3u8/",
+        "https://api.ffzyapi.com/api.php/provide/vod/"
       ]
     },
     {
@@ -528,8 +529,9 @@
       "key": "mangguo",
       "name": "芒果",
       "type": 3,
-      "api": "https://mgzy1.tv/api.php/provide/vod/",
+      "api": "http://mgzy1.tv/api.php/provide/vod/",
       "backupApi": [
+        "https://mgzy1.tv/api.php/provide/vod/",
         "https://mgzy1.tv/api.php/provide/vod/from/mgm3u8/"
       ],
       "backupDomain": [
@@ -874,12 +876,13 @@
       "key": "subo",
       "name": "素博",
       "type": "cms",
-      "api": "https://subocaiji.com/api.php/provide/vod",
+      "api": "https://subocj.com/api.php/provide/vod/at/json/",
       "searchable": 1,
       "enabled": true,
       "backupApi": [
+        "https://subocj.com/api.php/provide/vod/",
         "https://subocj.com/api.php/provide/vod/from/subm3u8/",
-        "https://subocj.com/api.php/provide/vod/at/json/"
+        "https://subocaiji.com/api.php/provide/vod"
       ],
       "backupDomain": [
         "https://www.suboziyuan.net"
