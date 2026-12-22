@@ -4,8 +4,8 @@ const ANDROID_SOURCE_ORDER = [
   'xinlang', 'shandian', 'okzy', 'ffzy', 'douban', 'dzzy', 'juliang', 'bdzy', 'yhzy',
   'ukuzy', 'zuida', 'hongniu', 'modu', 'yparse', 'mtzy0',
   'mangguo', 'jiji', 'changzhang', 'muji', 'ikunzy',
-  'ikanbot', 'fhw88', 'guazi', 'cz4k', 'cechi', 'zanpian', 'fan_nomi', 'fan_moli',
-  'fan_cheese', 'fan_jianpian', 'cms_baidu', 'cms_baofeng', 'jianpian'
+  'guazi', 'cz4k', 'cechi', 'zanpian', 'fan_moli',
+  'fan_jianpian', 'cms_baidu', 'cms_baofeng', 'jianpian'
 ]
 
 const ANDROID_SOURCE_KEYS = new Set([...ANDROID_SOURCE_ORDER, 'yutu'])
@@ -15,25 +15,25 @@ const HEALTHY_SOURCE_ORDER = ['guazi', 'xgzy', '360zy', 'wujin', 'jinying', 'huy
 const UNHEALTHY_SOURCE_ORDER = ['wsyzy', 'niuniu', 'kuaiche', 'haohua', 'tyzy', 'yaya', 'guangsu', 'jisu', 'xinlang', 'shandian', 'okzy', 'douban', 'yparse', 'mtzy0', 'suboziyuan', 'subo']
 const FIXED_DISPLAY_ORDER = [
   ...HEALTHY_SOURCE_ORDER,
-  'bfzy', 'lzi', 'dyttzy', 'ffzy', 'bdzy', 'ukuzy', 'fan_cheese', 'fhw88', 'mangguo', 'jiji', 'iqiyi', 'uuzy', 'ryzy', 'ikanbot', 'fan_nomi', 'jianpian',
+  'bfzy', 'lzi', 'dyttzy', 'ffzy', 'bdzy', 'ukuzy', 'mangguo', 'jiji', 'iqiyi', 'uuzy', 'ryzy', 'jianpian',
   ...UNHEALTHY_SOURCE_ORDER
 ]
 const DISPLAY_PRIORITY = new Map(FIXED_DISPLAY_ORDER.map((key, index) => [key, index]))
 const CIRCLED_NUMBERS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯', '⑰', '⑱', '⑲', '⑳', '㉑', '㉒', '㉓', '㉔']
 const DEFAULT_SEARCHABLE_SOURCES = new Set([
-  'haohua', 'dzzy', 'ffzy', 'bfzy', 'guangsu', 'huya', 'jisu', 'guazi', 'fan_nomi', 'jinying',
-  'cheese', 'bdzy', '360zy', 'lzi', 'modu', 'juliang', 'dyttzy',
-  'jianpian', 'xgzy', 'suboziyuan', 'fhw88', 'ukuzy', 'xinlang', 'ikanbot',
+  'haohua', 'dzzy', 'ffzy', 'bfzy', 'guangsu', 'huya', 'jisu', 'guazi', 'jinying',
+  'bdzy', '360zy', 'lzi', 'modu', 'juliang', 'dyttzy',
+  'jianpian', 'xgzy', 'suboziyuan', 'ukuzy', 'xinlang',
   'mangguo', 'jiji', 'changzhang', 'muji', 'ikunzy'
 ])
 const SOURCE_ALIASES: Record<string, string> = {
-  moli: 'fan_moli', cheese: 'fan_cheese', cms_baidu: 'bdzy', '360': '360zy',
-  '糯米': 'fan_nomi', '茉莉': 'fan_moli', '奶酪': 'fan_cheese', '荐片': 'jianpian', '视界': 'xgzy'
+  moli: 'fan_moli', cms_baidu: 'bdzy', '360': '360zy',
+  '茉莉': 'fan_moli', '荐片': 'jianpian', '视界': 'xgzy'
 }
 const NAME_ALIASES: Array<[string, string]> = [
   ['瓜子', 'guazi'], ['荐片', 'jianpian'], ['西瓜', 'xgzy'], ['非凡', 'ffzy'], ['360', '360zy'],
-  ['暴风', 'bfzy'], ['天堂', 'dyttzy'], ['量子', 'lzi'], ['如意', 'ryzy'], ['鑫同', 'fhw88'],
-  ['厂长', 'cz4k'], ['茉莉', 'fan_moli'], ['奶酪', 'fan_cheese'], ['糯米', 'fan_nomi'], ['爱看', 'ikanbot'], ['奇艺', 'iqiyi'], ['百度', 'bdzy'],
+  ['暴风', 'bfzy'], ['天堂', 'dyttzy'], ['量子', 'lzi'], ['如意', 'ryzy'],
+  ['厂长', 'cz4k'], ['茉莉', 'fan_moli'], ['奇艺', 'iqiyi'], ['百度', 'bdzy'],
   ['豪华', 'haohua'], ['速播', 'suboziyuan'], ['金鹰', 'jinying'], ['光速', 'guangsu'], ['极速', 'jisu'], ['虎牙', 'huya'], ['新浪', 'xinlang'],
   ['魔都', 'modu'], ['巨量', 'juliang'], ['大众', 'dzzy'], ['U酷', 'ukuzy'], ['芒果', 'mangguo'], ['吉吉', 'jiji'], ['厂长', 'changzhang'], ['母鸡', 'muji'], ['iKun', 'ikunzy']
 ]
