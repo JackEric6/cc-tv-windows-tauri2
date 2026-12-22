@@ -7,11 +7,12 @@ import { prepareMediaUrl } from './mediaProxy'
 import { resolvePlayUrl } from './parse'
 import { resolveCz4kEpisode, resolveNomiEpisode } from './nativeSites'
 
+const M3U8_PURIFY_EXEMPT_SOURCES = new Set(['guazi'])
+
 export function shouldPurifyM3u8(siteKey: string, enabled: boolean): boolean {
-  // 所有站点统一遵循设置中的 M3U8 净化开关。直连 CDN 只改变传输路径，
-  // 不能绕过播放列表净化，否则广告分片会重新进入播放链路。
-  void siteKey
-  return enabled
+  // 瓜子使用直连 CDN 播放并保留原始播放列表；其余站点统一遵循设置中的
+  // M3U8 净化开关。直连 CDN 只改变传输路径，不能成为其他站点的绕过方式。
+  return enabled && !M3U8_PURIFY_EXEMPT_SOURCES.has(siteKey.toLowerCase())
 }
 
 function isDirect(url: string): boolean {
