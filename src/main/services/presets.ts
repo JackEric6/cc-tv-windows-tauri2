@@ -235,7 +235,10 @@ async function migrateBundledSources(): Promise<boolean> {
     const currentSites = config.sites as Record<string, unknown>[]
     const normalizedSites = currentSites.filter((site) => {
       const key = String(site.key ?? '').trim().toLowerCase()
-      return key !== 'jianpian' && key !== 'maoyan' && !/^dyttzy-public\d*$/u.test(key)
+      // 这些源已从内置配置移除；升级已有安装时也必须从本地订阅中清掉，
+      // 否则旧用户仍会在搜索设置里看到已退役的源。
+      const retired = new Set(['fhw88', 'cheese', 'ikanbot', 'fan_nomi'])
+      return !retired.has(key) && key !== 'jianpian' && key !== 'maoyan' && !/^dyttzy-public\d*$/u.test(key)
     }).map((site) => {
       const key = String(site.key ?? '').trim().toLowerCase()
       const knownAndroidSource = isAndroidSource(key) || key === 'subo'
