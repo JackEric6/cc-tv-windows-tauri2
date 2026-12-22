@@ -224,7 +224,7 @@
     },
     {
       "key": "changzhang",
-      "name": "厂长展示",
+      "name": "厂长",
       "type": 3,
       "api": "https://www.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/",
       "backupApi": [

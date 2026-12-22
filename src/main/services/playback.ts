@@ -7,10 +7,11 @@ import { prepareMediaUrl } from './mediaProxy'
 import { resolvePlayUrl } from './parse'
 import { resolveCz4kEpisode, resolveNomiEpisode } from './nativeSites'
 
-const M3U8_PURIFY_EXEMPT_SOURCES = new Set(['guazi'])
-
 export function shouldPurifyM3u8(siteKey: string, enabled: boolean): boolean {
-  return enabled && !M3U8_PURIFY_EXEMPT_SOURCES.has(siteKey.toLowerCase())
+  // 所有站点统一遵循设置中的 M3U8 净化开关。直连 CDN 只改变传输路径，
+  // 不能绕过播放列表净化，否则广告分片会重新进入播放链路。
+  void siteKey
+  return enabled
 }
 
 function isDirect(url: string): boolean {
@@ -87,7 +88,7 @@ export async function resolveEpisodeForPlayer(siteKey: string, rawUrl: string): 
   return {
     // 先解析到 CDN 直链，再由本机侧车转发，使 WebView2 能使用 Android 同款 UA 并规避 CDN CORS 限制。
     url: guaziDirectMedia
-      ? await prepareMediaUrl(sourceUrl, headers, false, true)
+      ? await prepareMediaUrl(sourceUrl, headers, purifyEnabled, true)
       : await prepare(sourceUrl, headers, purifyEnabled),
     sourceUrl,
     direct,
