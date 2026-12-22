@@ -156,6 +156,45 @@ function mergeSites(existing: Record<string, unknown>[], additions: Record<strin
   return result
 }
 
+/**
+ * 瓜子是桌面端的专用适配源，不应因为旧版本留下的字段而被当成普通网页源。
+ * 早期版本曾把它保存成 type=1/searchable=0；后续只做“缺失源补齐”时，
+ * 这些旧条目会一直保留，最终表现为内置配置里有瓜子但运行时列表看不到。
+ * 仅修复瓜子自身的运行字段，其他源和用户自定义字段保持不变。
+ */
+function repairBundledGuazi(sites: Record<string, unknown>[]): Record<string, unknown>[] {
+  const canonical = CONGCONG_SITES.find((site) => String(site.key ?? '').trim().toLowerCase() === 'guazi')
+  if (!canonical) return sites
+
+  const matches = sites
+    .map((site, index) => ({ site, index }))
+    .filter(({ site }) => {
+      const key = String(site.key ?? '').trim().toLowerCase()
+      const name = String(site.name ?? '').trim()
+      const api = String(site.api ?? '').trim()
+      return key === 'guazi' || name === '瓜子' || /api\.anctjd\.com\/app\/index\/findmorevod/i.test(api)
+    })
+  const repaired = {
+    ...matches[0]?.site,
+    ...canonical,
+    // 这些字段是桌面端默认可用性的硬约束，不能被旧配置覆盖。
+    enabled: true,
+    searchable: 1,
+    quickSearch: 1,
+    type: 4,
+    key: 'guazi',
+    name: '瓜子'
+  }
+
+  if (!matches.length) return [repaired, ...sites]
+
+  const first = matches[0].index
+  const duplicateIndexes = new Set(matches.slice(1).map(({ index }) => index))
+  return sites
+    .map((site, index) => index === first ? repaired : site)
+    .filter((_site, index) => !duplicateIndexes.has(index))
+}
+
 CONGCONG_PRESET.config.sites = mergeSites(CONGCONG_PRESET.config.sites, PUBLIC_CMS.config.sites)
 CONGCONG_PRESET.siteCount = CONGCONG_PRESET.config.sites.length
 CONGCONG_PRESET.desc = `内置 ${CONGCONG_PRESET.siteCount} 个影视源，包含西瓜、瓜子、公开采集接口及 Android 1.0.74 迁移源。`
@@ -266,7 +305,10 @@ async function migrateBundledSources(): Promise<boolean> {
         ...(knownAndroidSource && !searchable ? { enabled: true } : {})
       }
     })
-    const mergedSites = mergeSites(normalizedSites, CONGCONG_PRESET.config.sites)
+    // 先修复已有本地配置中的瓜子，再补齐其它内置源。
+    // mergeSites 只按 URL 去重，无法修复“瓜子存在但被旧字段禁用”的情况。
+    const repairedSites = repairBundledGuazi(normalizedSites)
+    const mergedSites = mergeSites(repairedSites, CONGCONG_PRESET.config.sites)
     const sitesChanged = JSON.stringify(mergedSites) !== JSON.stringify(currentSites)
     const needsEncryption = !stored.startsWith('ccenc:v1:')
     if (!sitesChanged && !needsEncryption) return false
