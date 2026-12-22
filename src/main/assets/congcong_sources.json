@@ -263,12 +263,12 @@
       "key": "ikunzy",
       "name": "iKun",
       "type": 3,
-      "api": "https://ikunzy.net/api.php/provide/vod/",
+      "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/xml/",
       "backupApi": [
-        "https://ikunzy.vip/api.php/provide/vod/",
+        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json/",
+        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/josn/",
         "https://www.ikunzy.com/api.php/provide/vod/",
-        "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/",
-        "https://ikunzy.net/api.php/provide/vod/from/ikm3u8/"
+        "https://ikunzy.net/api.php/provide/vod/"
       ],
       "backupDomain": [
         "https://ikunzy.net",
@@ -810,7 +810,7 @@
       "key": "mtzy0",
       "name": "茅台",
       "type": 1,
-      "api": "https://caiji.maotai999.vip/api.php/provide/vod/",
+      "api": "https://caiji.maotai999.vip/api.php/provide/vod/from/mtm3u8/at/xml/",
       "searchable": 1,
       "quickSearch": 1,
       "changeable": 1,
@@ -820,9 +820,10 @@
       "home": "https://mtzy0.com/",
       "help": "https://mtzy0.com/help/index.html",
       "backupApi": [
-        "https://caiji.maotai999.vip/api.php/provide/vod/at/xml/",
         "https://caiji.maotai999.vip/api.php/provide/vod/from/mtm3u8/at/josn/",
-        "https://mtzy.me/api.php/provide/vod/"
+        "https://caiji.maotai999.vip/api.php/provide/vod/from/mtm3u8/at/json/",
+        "http://caiji.maotai999.vip/api.php/provide/vod/from/mtm3u8/at/xml/",
+        "https://caiji.maotai999.vip/api.php/provide/vod/at/josn/"
       ],
       "backupDomain": [
         "https://mtzy.me/",
