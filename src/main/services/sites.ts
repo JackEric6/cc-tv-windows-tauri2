@@ -11,6 +11,28 @@ import { isNativeAdaptedSite, searchNativeSite } from './nativeSites'
 const NAME = 'sites'
 const DEFAULT_SEARCH_DISABLED_KEYS = new Set(['cz4k', 'ryzy', 'subo', 'iqiyi', 'uuzy'])
 
+/**
+ * 临时隐藏已核验为不可用的源。
+ *
+ * 这里只影响运行时站点列表，不删除内置配置；等官方接口恢复后移除此集合，
+ * 源会自动重新出现。保留配置也避免用户的自定义排序、收藏和历史被破坏。
+ */
+const TEMPORARILY_HIDDEN_SOURCE_KEYS = new Set([
+  'ikunzy',
+  'iqiyi',
+  'uuzy',
+  'wsyzy',
+  'niuniu',
+  'kuaiche',
+  'tyzy',
+  'yaya',
+  'shandian',
+  'okzy',
+  'douban',
+  'yparse',
+  'mtzy0'
+])
+
 export interface SiteOverride {
   enabled?: boolean
   homeEnabled?: boolean
@@ -49,6 +71,7 @@ export async function getSites(): Promise<Site[]> {
     const parsed = getParsed(source.id)
     if (!parsed) continue
     for (const site of parsed.sites) {
+      if (TEMPORARILY_HIDDEN_SOURCE_KEYS.has(site.key.trim().toLowerCase())) continue
       if (seen.has(site.key)) continue
       seen.add(site.key)
       const ov = overrides[site.key]
