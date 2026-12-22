@@ -174,23 +174,30 @@ async function searchCms(
       // 搜索用 ac=detail：MacCMS V10 的 detail 同时支持 wd 关键词，且一次就带回
       // vod_play_url，省掉一次详情请求。只有配置作者在模板里写了 {ac} 时，才按
       // TVBox 惯例填 videolist（部分老版本 CMS 只认这个写法）。
-      const ac = /\{ac\}/i.test(candidate.api) ? 'videolist' : 'detail'
-      const url = buildCmsUrl(candidate, { ac, wd, pg: 1 })
-      const header = await resolveHeader(site, url)
-      if (!header.Referer) {
-        const referer = cmsRefererForApi(candidate.api)
-        if (referer) header.Referer = referer
+      // 不同站点的官方教程对搜索参数约定不完全一致：标准是 detail，
+      // 也有站点要求 videolist 或 list。按官方常见顺序逐一回退，
+      // 避免接口本身可用却因单一 ac 参数而被误判为无结果。
+      const actions = /\{ac\}/i.test(candidate.api) ? ['videolist', 'detail', 'list'] as const : ['detail', 'videolist', 'list'] as const
+      let candidateHadResponse = false
+      for (const ac of actions) {
+        const url = buildCmsUrl(candidate, { ac, wd, pg: 1 })
+        const header = await resolveHeader(site, url)
+        if (!header.Referer) {
+          const referer = cmsRefererForApi(candidate.api)
+          if (referer) header.Referer = referer
+        }
+        const text = await fetchText(url, { header, timeout, signal })
+        const payload = parseCmsResponse<Record<string, unknown>>(text)
+        if (!isCmsOk(payload)) throw new Error(`接口返回异常：${String(payload?.msg ?? 'code 非成功')}`)
+        candidateHadResponse = true
+        const list = asArray<Record<string, unknown>>(payload.list)
+          .slice(0, limit)
+          .map((item) => cmsItemToVod(item, site))
+          .filter((vod) => vod.vod_name && vod.vod_id)
+        if (list.length) return list
       }
-      const text = await fetchText(url, { header, timeout, signal })
-      const payload = parseCmsResponse<Record<string, unknown>>(text)
-      if (!isCmsOk(payload)) throw new Error(`接口返回异常：${String(payload?.msg ?? 'code 非成功')}`)
-      const list = asArray<Record<string, unknown>>(payload.list)
-        .slice(0, limit)
-        .map((item) => cmsItemToVod(item, site))
-        .filter((vod) => vod.vod_name && vod.vod_id)
-      if (list.length) return list
-      emptyResult = list
-      lastError = new Error(`接口 ${new URL(candidate.api).hostname} 没有搜索结果`)
+      emptyResult = []
+      lastError = new Error(`接口 ${new URL(candidate.api).hostname} ${candidateHadResponse ? '没有搜索结果' : '未返回有效数据'}`)
     } catch (error) {
       lastError = error as Error
     }

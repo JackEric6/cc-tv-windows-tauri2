@@ -48,14 +48,14 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
   'jyzyapi.com': ['/provide/vod/from/jinyingm3u8/at/json', '/provide/vod/from/jinyingm3u8/at/xml', '/provide/vod/from/jinyingyun/at/json'],
   'ikunzy.vip': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ikm3u8/'],
   'api.ukuapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/ukm3u8/'],
-  'caiji.kuaichezy.top': ['/api.php/provide/vod/', '/api.php/provide/vod/from/kcm3u8/'],
-  'xsd.sdzyapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/sdm3u8/'],
+  'caiji.kuaichezy.top': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/at/json/', '/api.php/provide/vod/from/kcm3u8/', '/api.php/provide/vod/from/kcm3u8/at/xml/'],
+  'xsd.sdzyapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/sdm3u8/', '/api.php/provide/vod/from/sdm3u8/at/xml/'],
   'api.wsyzy.net': ['/api.php/provide/vod/from/wsym3u8/', '/api.php/provide/vod/at/json/', '/api.php/provide/vod/at/josn/'],
-  'api.niuniuzy.me': ['/api.php/provide/vod/', '/api.php/provide/vod/from/nnm3u8/at/json/', '/api.php/provide/vod/at/xml/'],
-  'caiji.kuaichezy.org': ['/api.php/provide/vod/', '/api.php/provide/vod/from/kcm3u8/'],
-  'tyyszyapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/tym3u8/'],
-  'api.guangsuapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/from/gsm3u8/'],
-  'api.okzyw.net': ['/api.php/provide/vod/', '/api.php/provide/vod/from/okm3u8/'],
+  'api.niuniuzy.me': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/nnm3u8/at/json/'],
+  'caiji.kuaichezy.org': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/kcm3u8/', '/api.php/provide/vod/from/kcm3u8/at/xml/'],
+  'tyyszyapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/tym3u8/', '/api.php/provide/vod/from/tym3u8/at/xml/'],
+  'api.guangsuapi.com': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/gsm3u8/', '/api.php/provide/vod/from/gsm3u8/at/xml/'],
+  'api.okzyw.net': ['/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/from/okm3u8/', '/api.php/provide/vod/from/okm3u8/at/json/'],
   'ikunzyapi.com': ['/api.php/provide/vod/from/ikm3u8/at/json', '/api.php/provide/vod/'],
   'mgzy1.tv': ['/api.php/provide/vod/', '/api.php/provide/vod/from/mgm3u8/'],
   'jjzy.tv': ['/api.php/provide/vod/from/jjm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/from/jjzy/'],
@@ -73,7 +73,7 @@ const API_PATH_ALTERNATES: Record<string, string[]> = {
   'dzzy.com': ['/api.php/provide/vod/', '/api.php/provide/vod/at/json/'],
   'yhzy.cc': ['/api.php/provide/vod/from/yhm3u8/', '/api.php/provide/vod/'],
   'jinyingzy.com': ['/api.php/provide/vod/from/jinyingm3u8/', '/api.php/provide/vod/'],
-  'subocj.com': ['/api.php/provide/vod/from/subm3u8/', '/api.php/provide/vod/']
+  'subocj.com': ['/api.php/provide/vod/from/subm3u8/', '/api.php/provide/vod/', '/api.php/provide/vod/at/xml/', '/api.php/provide/vod/at/json/']
 }
 
 const API_REFERERS: Record<string, string> = {
