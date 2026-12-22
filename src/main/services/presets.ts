@@ -246,7 +246,7 @@ async function migrateBundledSources(): Promise<boolean> {
         // 迁移到直连 CMS 接口，避免升级后西瓜搜索全部返回空结果。
         ...(key === 'xgzy' ? { api: XIGUA_CANONICAL_API, type: 'cms' } : {}),
         ...(key === 'changzhang' ? {
-          name: '厂长展示',
+          name: '厂长',
           api: 'https://api.changzhang.tv/api.php/provide/vod/from/changzhangm3u8/',
           backupApi: [
             'https://api.changzhang.tv/api.php/provide/vod/',
