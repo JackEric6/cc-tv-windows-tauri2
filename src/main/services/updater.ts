@@ -8,7 +8,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { networkFetch } from './http'
 
 const REPOSITORY = 'JackEric6/cc-tv-windows-tauri2'
-const UPDATE_ASSET_SUFFIX = ''
+const UPDATE_ASSET_SUFFIX = '-main'
 const RELEASE_ASSET_SUFFIX = ''
 const GITHUB_ACCEL_PREFIXES = [
   'https://gh-proxy.org/',
