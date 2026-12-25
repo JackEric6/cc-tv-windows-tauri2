@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { EmptyState } from '@/components/EmptyState'
 import { VodCard } from '@/components/VodCard'
-import { OrdinalLabel } from '@/components/OrdinalLabel'
 import { Icon } from '@/components/icons'
 import { mergeResults, useApp } from '@/store/useApp'
 import { normalizeName, posterMatchKeys } from '@/utils/normalize'
@@ -327,7 +326,7 @@ export function Search(): JSX.Element {
               title={`${translate('用时 ')}${result.ms}ms`}
             >
               <span className="dot ok" />
-              <OrdinalLabel prefix="站点" value={sourceDisplayLabel(result.siteKey, result.siteName)} />
+              <span>站点{sourceDisplayLabel(result.siteKey, result.siteName)}</span>
               <span className="chip-count">{result.list.length}</span>
             </button>
           ))}
