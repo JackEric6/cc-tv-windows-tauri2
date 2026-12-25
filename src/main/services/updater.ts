@@ -8,7 +8,7 @@ import { createHash, randomUUID } from 'node:crypto'
 import { networkFetch } from './http'
 
 const REPOSITORY = 'JackEric6/cc-tv-windows-tauri2'
-const RELEASE_ASSET_SUFFIX = '-no-adult-filter'
+const RELEASE_ASSET_SUFFIX = '-remove-adult-filter'
 const GITHUB_ACCEL_PREFIXES = [
   'https://gh-proxy.org/',
   'https://gh.acmsz.top/',
