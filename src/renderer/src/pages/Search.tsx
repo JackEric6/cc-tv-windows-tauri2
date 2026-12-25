@@ -169,6 +169,24 @@ export function Search(): JSX.Element {
   const okSites = sourceWithPosterFallback.filter((r) => r.ok)
   const failedSites = source.filter((r) => !r.ok)
   const hitCount = okSites.reduce((sum, r) => sum + r.list.length, 0)
+  const searchTabs = useMemo(() => {
+    const preferredKeys = new Set(['lzi', 'muji', 'dyttzy', 'ffzy', 'jiji'])
+    const group = (siteKey: string, siteName: string): number => {
+      const key = siteKey.toLowerCase()
+      if (key === 'guazi' || siteName.includes('瓜子')) return 0
+      if (preferredKeys.has(key) || ['量子', '母鸡', '天堂', '非凡', '吉吉'].some((name) => siteName.includes(name))) return 1
+      if (key === 'xgzy' || key === '360zy' || key === '360' || siteName.includes('西瓜') || siteName.includes('360')) return 3
+      return 2
+    }
+    return sourceWithPosterFallback
+      .filter((result) => result.ok && result.list.length > 0)
+      .map((result, index) => ({ result, index }))
+      .sort((left, right) =>
+        group(left.result.siteKey, left.result.siteName) - group(right.result.siteKey, right.result.siteName) ||
+        left.index - right.index
+      )
+      .map(({ result }) => result)
+  }, [sourceWithPosterFallback])
 
   function clearResults(): void {
     lastRun.current = ''
@@ -317,7 +335,7 @@ export function Search(): JSX.Element {
             onClick={() => setSiteFilter(null)}
           >{translate("\n            全部站点\n            ")}<span className="chip-count">{merged.length}</span>
           </button>
-          {sourceWithPosterFallback.map((r) => (
+          {searchTabs.map((r) => (
             <button
               key={r.siteKey}
               type="button"
