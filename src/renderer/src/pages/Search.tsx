@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { EmptyState } from '@/components/EmptyState'
 import { VodCard } from '@/components/VodCard'
+import { OrdinalLabel } from '@/components/OrdinalLabel'
 import { Icon } from '@/components/icons'
 import { mergeResults, useApp } from '@/store/useApp'
 import { normalizeName, posterMatchKeys } from '@/utils/normalize'
 import { clearSearchHistory, getSearchHistory, rememberSearch, subscribeSearchHistory } from '@/utils/searchHistory'
-import { androidSearchPriority } from '@shared/searchSourcePolicy'
+import { androidSearchPriority, sourceDisplayLabel } from '@shared/searchSourcePolicy'
 import type { CategoryBucket } from '@shared/types'
 import { translate } from '@/i18n'
 
@@ -31,6 +32,7 @@ export function Search(): JSX.Element {
   const categorySources = useMemo(() => sites.filter((site) => site.enabled && !site.unsupported), [sites])
   const searchableSources = useMemo(() => categorySources.filter((site) => site.searchable), [categorySources])
   const usable = wdParam ? searchableSources : categorySources
+  const [siteFilter, setSiteFilter] = useState<string | null>(null)
   const [searchHistory, setSearchHistory] = useState<string[]>(getSearchHistory)
   /** 已经发起过的关键词，避免 URL 变化重复触发 */
   const lastRun = useRef('')
@@ -43,9 +45,11 @@ export function Search(): JSX.Element {
     if (lastRun.current === wdParam) return
     if (search.wd === wdParam && (search.running || search.results.length > 0)) {
       lastRun.current = wdParam
+      setSiteFilter(null)
       return
     }
     lastRun.current = wdParam
+    setSiteFilter(null)
     void runSearch(wdParam)
   }, [wdParam, usable.length, runSearch, search.wd, search.running, search.results.length])
 
@@ -70,6 +74,7 @@ export function Search(): JSX.Element {
     if (wdParam || !previous) return
     lastRun.current = ''
     clearSearch()
+    setSiteFilter(null)
   }, [wdParam, clearSearch])
 
   const isBrowsing = !wdParam
@@ -151,9 +156,27 @@ export function Search(): JSX.Element {
   const displayResults = isBrowsing
     ? merged
     : sourceWithPosterFallback.flatMap((result) => result.list)
-  const visible = displayResults
+  const visible = siteFilter ? displayResults.filter((vod) => vod.siteKey === siteFilter) : displayResults
 
   const failedSites = source.filter((r) => !r.ok)
+  const searchTabs = useMemo(() => {
+    const preferredKeys = new Set(['lzi', 'muji', 'dyttzy', 'ffzy', 'jiji'])
+    const group = (siteKey: string, siteName: string): number => {
+      const key = siteKey.toLowerCase()
+      if (key === 'guazi' || siteName.includes('瓜子')) return 0
+      if (preferredKeys.has(key) || ['量子', '母鸡', '天堂', '非凡', '吉吉'].some((name) => siteName.includes(name))) return 1
+      if (key === 'xgzy' || key === '360zy' || key === '360' || siteName.includes('西瓜') || siteName.includes('360')) return 3
+      return 2
+    }
+    return sourceWithPosterFallback
+      .filter((result) => result.ok && result.list.length > 0)
+      .map((result, index) => ({ result, index }))
+      .sort((left, right) =>
+        group(left.result.siteKey, left.result.siteName) - group(right.result.siteKey, right.result.siteName) ||
+        left.index - right.index
+      )
+      .map(({ result }) => result)
+  }, [sourceWithPosterFallback])
 
   function clearResults(): void {
     lastRun.current = ''
@@ -289,6 +312,27 @@ export function Search(): JSX.Element {
       ) : null}
 
       {usable.length && isBrowsing && browse.bucket ? <SubBar /> : null}
+
+      {usable.length && !isBrowsing ? (
+        <div className="chips" style={{ marginBottom: 14 }}>
+          <button type="button" className={`chip ${siteFilter === null ? 'active' : ''}`} onClick={() => setSiteFilter(null)}>
+            {translate('全部站点')}<span className="chip-count">{displayResults.length}</span>
+          </button>
+          {searchTabs.map((result) => (
+            <button
+              key={result.siteKey}
+              type="button"
+              className={`chip ${siteFilter === result.siteKey ? 'active' : ''}`}
+              onClick={() => setSiteFilter(siteFilter === result.siteKey ? null : result.siteKey)}
+              title={`${translate('用时 ')}${result.ms}ms`}
+            >
+              <span className="dot ok" />
+              <OrdinalLabel prefix="站点" value={sourceDisplayLabel(result.siteKey, result.siteName)} />
+              <span className="chip-count">{result.list.length}</span>
+            </button>
+          ))}
+        </div>
+      ) : null}
 
       {usable.length && (busy || source.length) ? (
         visible.length ? (

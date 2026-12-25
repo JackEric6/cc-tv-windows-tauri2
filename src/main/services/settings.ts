@@ -3,14 +3,15 @@ import { DEFAULT_UA } from './http'
 import { readStore, writeStore } from './store'
 
 const NAME = 'settings'
+const SETTINGS_VERSION = 7
 const HOME_SOURCE_KEYS = new Set(['guazi', 'xgzy', 'dyttzy', 'ffzy', 'lzi', 'bfzy'])
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  settingsVersion: 6,
+  settingsVersion: SETTINGS_VERSION,
   concurrency: 10,
   language: 'zh-CN',
   timeout: 3,
-  singleSourceTimeoutSeconds: 2,
+  singleSourceTimeoutSeconds: 5,
   useSystemProxy: false,
   userAgent: DEFAULT_UA,
   theme: 'light',
@@ -45,13 +46,15 @@ export async function getSettings(): Promise<AppSettings> {
     : DEFAULT_SETTINGS.homeSourceKey
   const needsHomeSourceMigration = stored.homeSourceKey !== undefined && storedHomeSourceKey !== homeSourceKey
   const storedVersion = stored.settingsVersion ?? 0
-  const needsMigration = storedVersion < 6
+  const needsMigration = storedVersion < SETTINGS_VERSION
+  const migrateSingleSourceDefault = storedVersion < SETTINGS_VERSION &&
+    (stored.singleSourceTimeoutSeconds == null || Number(stored.singleSourceTimeoutSeconds) === 2)
   const storedConcurrency = Number(stored.concurrency)
   const storedTimeout = Number(stored.timeout)
   const settings: AppSettings = {
     ...DEFAULT_SETTINGS,
     ...storedSettings,
-    settingsVersion: 6,
+    settingsVersion: SETTINGS_VERSION,
     theme: stored.theme === 'dark' || stored.theme === 'system' ? stored.theme : 'light',
     homeSourceKey,
     concurrency: storedVersion < 3 && stored.concurrency === 8
@@ -65,9 +68,11 @@ export async function getSettings(): Promise<AppSettings> {
       : Number.isFinite(storedTimeout)
         ? Math.max(3, Math.min(120, Math.trunc(storedTimeout)))
         : DEFAULT_SETTINGS.timeout,
-    singleSourceTimeoutSeconds: Number.isFinite(stored.singleSourceTimeoutSeconds)
-      ? Math.max(1, Math.min(10, Math.trunc(stored.singleSourceTimeoutSeconds ?? DEFAULT_SETTINGS.singleSourceTimeoutSeconds)))
-      : DEFAULT_SETTINGS.singleSourceTimeoutSeconds,
+    singleSourceTimeoutSeconds: migrateSingleSourceDefault
+      ? 5
+      : Number.isFinite(stored.singleSourceTimeoutSeconds)
+        ? Math.max(1, Math.min(10, Math.trunc(stored.singleSourceTimeoutSeconds ?? DEFAULT_SETTINGS.singleSourceTimeoutSeconds)))
+        : DEFAULT_SETTINGS.singleSourceTimeoutSeconds,
     filterCommentary: stored.filterCommentary ?? DEFAULT_SETTINGS.filterCommentary,
     externalPlayer: { ...DEFAULT_SETTINGS.externalPlayer, ...(stored.externalPlayer ?? {}) },
     window: { ...DEFAULT_SETTINGS.window, ...(stored.window ?? {}) },

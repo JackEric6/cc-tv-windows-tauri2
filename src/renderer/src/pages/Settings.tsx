@@ -897,7 +897,7 @@ function GeneralSettings({ settings, draft, setDraft, onImmediatePatch, onUpdate
               min={1}
               max={10}
               value={draft.singleSourceTimeoutSeconds}
-              onChange={(e) => setDraft({ ...draft, singleSourceTimeoutSeconds: clampInt(e.target.value, 1, 10, 2) })}
+              onChange={(e) => setDraft({ ...draft, singleSourceTimeoutSeconds: clampInt(e.target.value, 1, 10, 5) })}
             />
             <div className="field-hint">{translate("达到时限后跳过该站点，其他站点继续返回结果（1–10 秒）")}</div>
           </div>
